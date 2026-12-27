@@ -1,0 +1,47 @@
+\set ON_ERROR_STOP on
+\set QUIET on
+insert into auth.users select ('00000000-0000-0000-0000-00000000000'||i)::uuid from generate_series(1,7) i;
+insert into okullar values ('a0000000-0000-0000-0000-000000000000','A'),('b0000000-0000-0000-0000-000000000000','B');
+-- 1 yönetici A, 2-3 öğretmen A, 4-5 öğrenci A, 6 yönetici B, 7 öğrenci B
+insert into profiller select ('00000000-0000-0000-0000-00000000000'||i)::uuid, (case when i<6 then 'a' else 'b' end||'0000000-0000-0000-0000-000000000000')::uuid, 'K'||i, (array['yonetici','ogretmen','ogretmen','ogrenci','ogrenci','yonetici','ogrenci'])[i]::rol from generate_series(1,7) i;
+create function pg_temp.ben(i int) returns void language sql as $$ select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-00000000000'||i,false) $$;
+create function pg_temp.u(i int) returns uuid language sql immutable as $$ select ('00000000-0000-0000-0000-00000000000'||i)::uuid $$;
+create function pg_temp.esit(ad text, a bigint, b bigint) returns void language plpgsql as $$ begin if a is distinct from b then raise exception 'KALDI %: % beklenen %', ad, a, b; end if; raise notice 'ok %', ad; end $$;
+create function pg_temp.red(ad text, q text) returns void language plpgsql as $$ begin begin execute q; exception when insufficient_privilege then raise notice 'ok %', ad; return; end; raise exception 'KALDI %: izin verildi', ad; end $$;
+create function pg_temp.etki(ad text, q text, b bigint) returns void language plpgsql as $$ declare n bigint; begin execute q; get diagnostics n = row_count; perform pg_temp.esit(ad, n, b); end $$;
+set role authenticated;
+select pg_temp.ben(2); insert into siniflar values ('c1000000-0000-0000-0000-000000000000','a0000000-0000-0000-0000-000000000000',pg_temp.u(2),'11-A',11);
+select pg_temp.red('öğretmen başkası adına sınıf açamaz', $$insert into siniflar(okul_id,ogretmen_id,ad,duzey) values('a0000000-0000-0000-0000-000000000000',pg_temp.u(3),'x',9)$$);
+select pg_temp.red('öğretmen öğrenciyi sınıfa çekemez', $$insert into sinif_uyeleri values('c1000000-0000-0000-0000-000000000000',pg_temp.u(5))$$);
+select pg_temp.ben(1); insert into sinif_uyeleri values('c1000000-0000-0000-0000-000000000000',pg_temp.u(4));
+select pg_temp.red('yönetici başka okulun öğrencisini ekleyemez', $$insert into sinif_uyeleri values('c1000000-0000-0000-0000-000000000000',pg_temp.u(7))$$);
+select pg_temp.ben(2); insert into gorevler(id,sinif_id,modul_id,baslik,son_tarih) values('d1000000-0000-0000-0000-000000000000','c1000000-0000-0000-0000-000000000000','oto-hararet','G','2027-01-01');
+select pg_temp.ben(3); select pg_temp.red('öğretmen başka sınıfa görev atayamaz', $$insert into gorevler(sinif_id,modul_id,baslik,son_tarih) values('c1000000-0000-0000-0000-000000000000','m','G','2027-01-01')$$);
+select pg_temp.ben(4);
+insert into denemeler(ogrenci_id,modul_id,modul_surum,gorev_id,sure_s,puan,sans_indeksi,karar,kayit) values(pg_temp.u(4),'oto-hararet','1','d1000000-0000-0000-0000-000000000000',60,85,0,'dogrulanmis','{}');
+select pg_temp.red('öğrenci başkası adına deneme yazamaz', $$insert into denemeler(ogrenci_id,modul_id,modul_surum,sure_s,puan,sans_indeksi,karar,kayit) values(pg_temp.u(5),'m','1',60,85,0,'dogrulanmis','{}')$$);
+select pg_temp.red('öğrenci puanını değiştiremez', $$update denemeler set puan=100$$);
+select pg_temp.etki('öğrenci kendini yönetici yapamaz', $$update profiller set rol='yonetici' where id=pg_temp.u(4)$$, 0);
+select pg_temp.etki('öğrenci denemesini silemez', $$delete from denemeler$$, 0);
+select pg_temp.red('öğrenci sınıf açamaz', $$insert into siniflar(okul_id,ogretmen_id,ad,duzey) values('a0000000-0000-0000-0000-000000000000',pg_temp.u(4),'x',9)$$);
+select pg_temp.esit('öğrenci yalnız kendi profilini görür',(select count(*) from profiller),1);
+select pg_temp.esit('öğrenci görevini görür',(select count(*) from gorevler),1);
+select pg_temp.ben(5);
+select pg_temp.esit('sınıf dışı öğrenci denemeyi göremez',(select count(*) from denemeler),0);
+select pg_temp.esit('sınıf dışı öğrenci görevi göremez',(select count(*) from gorevler),0);
+select pg_temp.red('öğrenci atanmamış göreve kayıt bağlayamaz', $$insert into denemeler(ogrenci_id,modul_id,modul_surum,gorev_id,sure_s,puan,sans_indeksi,karar,kayit) values(pg_temp.u(5),'oto-hararet','1','d1000000-0000-0000-0000-000000000000',60,85,0,'dogrulanmis','{}')$$);
+select pg_temp.ben(2);
+select pg_temp.esit('öğretmen kendi öğrencisinin denemesini görür',(select count(*) from denemeler),1);
+select pg_temp.esit('öğretmen kendini ve öğrencisini görür',(select count(*) from profiller),2);
+select pg_temp.esit('öğretmen denetim kaydını göremez',(select count(*) from denetim),0);
+select pg_temp.ben(3); select pg_temp.esit('diğer öğretmen denemeyi göremez',(select count(*) from denemeler),0);
+select pg_temp.ben(6);
+select pg_temp.esit('başka okulun yöneticisi denemeyi göremez',(select count(*) from denemeler),0);
+select pg_temp.etki('başka okulun yöneticisi rol değiştiremez', $$update profiller set rol='ogrenci' where id=pg_temp.u(2)$$, 0);
+select pg_temp.esit('başka okulun denetimi görünmez',(select count(*) from denetim),0);
+select pg_temp.ben(1);
+select pg_temp.etki('yönetici rol değiştirir', $$update profiller set rol='ogrenci' where id=pg_temp.u(3)$$, 1);
+select pg_temp.esit('yönetici 5 profil görür',(select count(*) from profiller),5);
+select pg_temp.esit('denetim kaydı oluştu',(select count(*) from denetim),4);
+reset role; set role anon;
+select pg_temp.red('girişsiz kullanıcı okuyamaz','select * from denemeler');

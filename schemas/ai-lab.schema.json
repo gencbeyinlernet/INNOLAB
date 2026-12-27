@@ -1,0 +1,939 @@
+{
+  "$id": "ai-lab",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "Aksiyon": {
+      "enum": [
+        "uyar",
+        "e_stop",
+        "ceker_ocak_maks",
+        "koruma_durdurma",
+        "hasar_kaydi"
+      ],
+      "type": "string"
+    },
+    "Alan": {
+      "enum": [
+        "kimya",
+        "fizik",
+        "biyoloji",
+        "motor_otomotiv",
+        "elektrik_elektronik",
+        "robotik_mcu",
+        "yazilim_ag",
+        "isg_ortak"
+      ],
+      "type": "string"
+    },
+    "AttemptAction": {
+      "additionalProperties": false,
+      "properties": {
+        "ayrinti": {
+          "type": "string"
+        },
+        "eylem": {
+          "$ref": "#/definitions/Eylem"
+        },
+        "t_ms": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "t_ms",
+        "eylem",
+        "ayrinti"
+      ],
+      "type": "object"
+    },
+    "Debrief": {
+      "additionalProperties": false,
+      "properties": {
+        "dogru_sira": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "mekanizma": {
+          "type": "string"
+        },
+        "neden": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "neden",
+        "mekanizma",
+        "dogru_sira"
+      ],
+      "type": "object"
+    },
+    "Degisken": {
+      "additionalProperties": false,
+      "properties": {
+        "ad": {
+          "type": "string"
+        },
+        "adim": {
+          "type": "number"
+        },
+        "birim": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "max": {
+          "type": "number"
+        },
+        "min": {
+          "type": "number"
+        },
+        "secenekler": {
+          "description": "İki konumlu değişkenlerde [0 etiketi, 1 etiketi]",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "varsayilan": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "ad",
+        "birim",
+        "min",
+        "max",
+        "adim",
+        "varsayilan"
+      ],
+      "type": "object"
+    },
+    "Durum": {
+      "enum": [
+        "hazir",
+        "calisiyor",
+        "telemetry_spike",
+        "safe_containment",
+        "soguma_kilidi",
+        "tamamlandi"
+      ],
+      "type": "string"
+    },
+    "Eylem": {
+      "enum": [
+        "faz",
+        "kkd_yanlis",
+        "degisken",
+        "baslat",
+        "e_stop",
+        "sifirla",
+        "geri_al",
+        "debrief_okundu",
+        "adim_dogru",
+        "adim_yanlis",
+        "ipucu",
+        "tekrar"
+      ],
+      "type": "string"
+    },
+    "FailureEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "ad": {
+          "type": "string"
+        },
+        "aksiyon": {
+          "$ref": "#/definitions/Aksiyon"
+        },
+        "birim": {
+          "type": "string"
+        },
+        "debrief": {
+          "$ref": "#/definitions/Debrief"
+        },
+        "deger": {
+          "type": "number"
+        },
+        "esik": {
+          "type": "number"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kanal": {
+          "type": "string"
+        },
+        "kod": {
+          "type": "string"
+        },
+        "kural_id": {
+          "type": "string"
+        },
+        "siddet": {
+          "$ref": "#/definitions/Siddet"
+        },
+        "t_s": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "t_s",
+        "kural_id",
+        "kod",
+        "ad",
+        "siddet",
+        "aksiyon",
+        "kanal",
+        "deger",
+        "esik",
+        "birim",
+        "debrief"
+      ],
+      "type": "object"
+    },
+    "FailureMode": {
+      "additionalProperties": false,
+      "properties": {
+        "ad": {
+          "type": "string"
+        },
+        "kod": {
+          "type": "string"
+        },
+        "mekanizma": {
+          "type": "string"
+        },
+        "tetik": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kod",
+        "ad",
+        "tetik",
+        "mekanizma"
+      ],
+      "type": "object"
+    },
+    "Faz": {
+      "enum": [
+        "isg",
+        "hipotez",
+        "simulasyon",
+        "rapor"
+      ],
+      "type": "string"
+    },
+    "Kademe": {
+      "description": "AI LAB veri sözleşmesi. JSON karşılığı: schemas/ai-lab.schema.json",
+      "enum": [
+        "ortaokul",
+        "anadolu_lisesi",
+        "mtal"
+      ],
+      "type": "string"
+    },
+    "Kazanim": {
+      "additionalProperties": false,
+      "properties": {
+        "durum": {
+          "description": "dogrulanmali: resmî metinle henüz eşleştirilmedi.",
+          "enum": [
+            "resmi_dogrulandi",
+            "dogrulanmali"
+          ],
+          "type": "string"
+        },
+        "kaynak": {
+          "type": "string"
+        },
+        "kod": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "metin": {
+          "type": "string"
+        },
+        "program": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "program",
+        "kod",
+        "metin",
+        "durum"
+      ],
+      "type": "object"
+    },
+    "KkdSecenek": {
+      "additionalProperties": false,
+      "properties": {
+        "ad": {
+          "type": "string"
+        },
+        "gerekli": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        },
+        "neden": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "ad",
+        "gerekli",
+        "neden"
+      ],
+      "type": "object"
+    },
+    "LabModule": {
+      "additionalProperties": false,
+      "properties": {
+        "ad": {
+          "type": "string"
+        },
+        "alan": {
+          "$ref": "#/definitions/Alan"
+        },
+        "araclar": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "degiskenler": {
+          "items": {
+            "$ref": "#/definitions/Degisken"
+          },
+          "type": "array"
+        },
+        "ders": {
+          "type": "string"
+        },
+        "failure_modes": {
+          "items": {
+            "$ref": "#/definitions/FailureMode"
+          },
+          "type": "array"
+        },
+        "gercek_fark": {
+          "type": "string"
+        },
+        "gorevler": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "gorunum": {
+          "enum": [
+            "canli",
+            "devre",
+            "hucre",
+            "montaj",
+            "robot"
+          ],
+          "type": "string"
+        },
+        "hedef": {
+          "type": "string"
+        },
+        "hipotez": {
+          "$ref": "#/definitions/Soru"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kademe": {
+          "items": {
+            "$ref": "#/definitions/Kademe"
+          },
+          "type": "array"
+        },
+        "kavram_sorulari": {
+          "items": {
+            "$ref": "#/definitions/Soru"
+          },
+          "type": "array"
+        },
+        "kaynak_dosya_kalemleri": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kazanimlar": {
+          "items": {
+            "$ref": "#/definitions/Kazanim"
+          },
+          "type": "array"
+        },
+        "kkd": {
+          "items": {
+            "$ref": "#/definitions/KkdSecenek"
+          },
+          "type": "array"
+        },
+        "konu": {
+          "type": "string"
+        },
+        "olcme_modu": {
+          "$ref": "#/definitions/OlcmeModu"
+        },
+        "ozet": {
+          "type": "string"
+        },
+        "risk_seviyesi": {
+          "$ref": "#/definitions/RiskSeviyesi"
+        },
+        "senaryolar": {
+          "items": {
+            "$ref": "#/definitions/Senaryo"
+          },
+          "type": "array"
+        },
+        "simulasyon_tipi": {
+          "$ref": "#/definitions/SimulasyonTipi"
+        },
+        "siniflar": {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "sure_dk": {
+          "type": "number"
+        },
+        "surum": {
+          "type": "string"
+        },
+        "unite": {
+          "type": "string"
+        },
+        "varsayimlar": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "surum",
+        "ad",
+        "ozet",
+        "kademe",
+        "siniflar",
+        "ders",
+        "unite",
+        "konu",
+        "alan",
+        "risk_seviyesi",
+        "simulasyon_tipi",
+        "olcme_modu",
+        "gorunum",
+        "sure_dk",
+        "araclar",
+        "kaynak_dosya_kalemleri",
+        "kazanimlar",
+        "degiskenler",
+        "failure_modes",
+        "kkd",
+        "gorevler",
+        "hedef",
+        "hipotez",
+        "kavram_sorulari",
+        "senaryolar",
+        "gercek_fark",
+        "varsayimlar"
+      ],
+      "type": "object"
+    },
+    "OlcmeModu": {
+      "enum": [
+        "parametrik_hedef",
+        "ariza_izolasyonu",
+        "isg_uyum"
+      ],
+      "type": "string"
+    },
+    "PuanKalemi": {
+      "additionalProperties": false,
+      "properties": {
+        "gerekce": {
+          "type": "string"
+        },
+        "olcut": {
+          "type": "string"
+        },
+        "puan": {
+          "type": "number"
+        },
+        "tavan": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "olcut",
+        "puan",
+        "tavan",
+        "gerekce"
+      ],
+      "type": "object"
+    },
+    "RiskSeviyesi": {
+      "enum": [
+        "dusuk",
+        "orta",
+        "yuksek",
+        "kritik_can_guvenligi"
+      ],
+      "type": "string"
+    },
+    "SafetyRule": {
+      "additionalProperties": false,
+      "properties": {
+        "ad": {
+          "type": "string"
+        },
+        "aksiyon": {
+          "$ref": "#/definitions/Aksiyon"
+        },
+        "birim": {
+          "type": "string"
+        },
+        "debrief": {
+          "$ref": "#/definitions/Debrief"
+        },
+        "esik": {
+          "type": "number"
+        },
+        "geri_donus": {
+          "description": "Kanal bu değere dönünce kural yeniden kurulur (histerezis)",
+          "type": "number"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kanal": {
+          "type": "string"
+        },
+        "kod": {
+          "type": "string"
+        },
+        "kosul": {
+          "additionalProperties": false,
+          "description": "Kuralın değerlendirilmesi için gereken ek kanal koşulu",
+          "properties": {
+            "esik": {
+              "type": "number"
+            },
+            "kanal": {
+              "type": "string"
+            },
+            "op": {
+              "enum": [
+                ">=",
+                "<="
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "kanal",
+            "op",
+            "esik"
+          ],
+          "type": "object"
+        },
+        "modul_id": {
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            ">=",
+            "<="
+          ],
+          "type": "string"
+        },
+        "siddet": {
+          "$ref": "#/definitions/Siddet"
+        },
+        "sure_s": {
+          "description": "Eşik bu süre (simülasyon saniyesi) kesintisiz aşılırsa tetiklenir",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "modul_id",
+        "kanal",
+        "op",
+        "esik",
+        "birim",
+        "sure_s",
+        "geri_donus",
+        "siddet",
+        "aksiyon",
+        "kod",
+        "ad",
+        "debrief"
+      ],
+      "type": "object"
+    },
+    "Senaryo": {
+      "additionalProperties": false,
+      "properties": {
+        "aciklama": {
+          "type": "string"
+        },
+        "ad": {
+          "type": "string"
+        },
+        "degerler": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "ad",
+        "aciklama",
+        "degerler"
+      ],
+      "type": "object"
+    },
+    "Siddet": {
+      "enum": [
+        "bilgi",
+        "uyari",
+        "alarm",
+        "kritik"
+      ],
+      "type": "string"
+    },
+    "SimulasyonTipi": {
+      "enum": [
+        "deterministik_model",
+        "hibrit_ai_senaryo",
+        "durum_makinesi_prosedur"
+      ],
+      "type": "string"
+    },
+    "SimulationState": {
+      "additionalProperties": false,
+      "properties": {
+        "durum": {
+          "$ref": "#/definitions/Durum"
+        },
+        "girdiler": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "ic": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "kilit_baslangic_s": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "kilitli_kurallar": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kural_sayaclari": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "modul_id": {
+          "type": "string"
+        },
+        "olaylar": {
+          "items": {
+            "$ref": "#/definitions/FailureEvent"
+          },
+          "type": "array"
+        },
+        "t_s": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "modul_id",
+        "durum",
+        "t_s",
+        "girdiler",
+        "ic",
+        "olaylar",
+        "kural_sayaclari",
+        "kilitli_kurallar",
+        "kilit_baslangic_s"
+      ],
+      "type": "object"
+    },
+    "Soru": {
+      "additionalProperties": false,
+      "properties": {
+        "aciklama": {
+          "type": "string"
+        },
+        "dogru": {
+          "type": "number"
+        },
+        "id": {
+          "type": "string"
+        },
+        "secenekler": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "soru": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "soru",
+        "secenekler",
+        "dogru",
+        "aciklama"
+      ],
+      "type": "object"
+    },
+    "StudentAttemptLog": {
+      "additionalProperties": false,
+      "properties": {
+        "basarili_tekrar": {
+          "type": "number"
+        },
+        "baslangic": {
+          "type": "string"
+        },
+        "bitis": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gorev_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hamleler": {
+          "items": {
+            "$ref": "#/definitions/AttemptAction"
+          },
+          "type": "array"
+        },
+        "hedef_basarildi": {
+          "type": "boolean"
+        },
+        "hipotez": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "dogru": {
+                  "type": "boolean"
+                },
+                "gerekce": {
+                  "type": "string"
+                },
+                "secim": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "secim",
+                "dogru",
+                "gerekce"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "kavram": {
+          "additionalProperties": false,
+          "properties": {
+            "dogru": {
+              "type": "number"
+            },
+            "toplam": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "dogru",
+            "toplam"
+          ],
+          "type": "object"
+        },
+        "modul_id": {
+          "type": "string"
+        },
+        "modul_surum": {
+          "type": "string"
+        },
+        "ogrenci_id": {
+          "type": "string"
+        },
+        "olaylar": {
+          "items": {
+            "$ref": "#/definitions/FailureEvent"
+          },
+          "type": "array"
+        },
+        "puan": {
+          "type": "number"
+        },
+        "puan_kalemleri": {
+          "items": {
+            "$ref": "#/definitions/PuanKalemi"
+          },
+          "type": "array"
+        },
+        "sans": {
+          "additionalProperties": false,
+          "properties": {
+            "indeks": {
+              "type": "number"
+            },
+            "karar": {
+              "enum": [
+                "dogrulanmis",
+                "tekrar_gerekli",
+                "sans_suphesi",
+                "basarisiz"
+              ],
+              "type": "string"
+            },
+            "nedenler": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "indeks",
+            "karar",
+            "nedenler"
+          ],
+          "type": "object"
+        },
+        "senaryo_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sure_s": {
+          "type": "number"
+        },
+        "telafi": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "telemetri": {
+          "items": {
+            "$ref": "#/definitions/TelemetryFrame"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "ogrenci_id",
+        "modul_id",
+        "modul_surum",
+        "gorev_id",
+        "senaryo_id",
+        "baslangic",
+        "bitis",
+        "sure_s",
+        "hipotez",
+        "hamleler",
+        "olaylar",
+        "telemetri",
+        "hedef_basarildi",
+        "basarili_tekrar",
+        "kavram",
+        "puan",
+        "puan_kalemleri",
+        "sans",
+        "telafi"
+      ],
+      "type": "object"
+    },
+    "TelemetryFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "durum": {
+          "$ref": "#/definitions/Durum"
+        },
+        "girdiler": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "kanallar": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "t_s": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "t_s",
+        "durum",
+        "kanallar",
+        "girdiler"
+      ],
+      "type": "object"
+    }
+  }
+}
