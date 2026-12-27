@@ -10,14 +10,14 @@ writeFileSync('index.html', `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI LAB sanal atölye</title>
+<title>INNOLAB sanal atölye</title>
 <meta name="claude:search" content="Ortaokul, lise ve meslek lisesi için Türkçe sanal laboratuvar. Öğrenci kimya, devre, hücre, motor, batarya ve robot simülasyonlarını çalıştırır; telemetriyi izler, acil durdurma kullanır, rapor alır. Sarı-siyah atölye görünümü, 3B modeller, öğretmen ve yönetici panelleri. Diğer adları: virtual lab, deney simülatörü.">
 <meta name="description" content="Tehlikeli deneyleri güvenle yap: ortaokul, lise ve meslek lisesi için sanal laboratuvar ve atölye.">
 <style>${css}</style>
 </head>
 <body>
-<div id="kok"><p style="padding:32px;font-size:20px">AI LAB açılıyor</p></div>
-<noscript><p style="padding:32px">AI LAB için tarayıcıda JavaScript açık olmalı.</p></noscript>
+<div id="kok"><p style="padding:32px;font-size:20px">INNOLAB açılıyor</p></div>
+<noscript><p style="padding:32px">INNOLAB için tarayıcıda JavaScript açık olmalı.</p></noscript>
 <script>${js}</script>
 </body>
 </html>

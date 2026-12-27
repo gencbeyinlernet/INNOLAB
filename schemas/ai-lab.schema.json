@@ -231,7 +231,7 @@
       "type": "string"
     },
     "Kademe": {
-      "description": "AI LAB veri sözleşmesi. JSON karşılığı: schemas/ai-lab.schema.json",
+      "description": "INNOLAB veri sözleşmesi. JSON karşılığı: schemas/ai-lab.schema.json",
       "enum": [
         "ortaokul",
         "anadolu_lisesi",

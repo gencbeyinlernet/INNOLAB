@@ -1,4 +1,4 @@
-/** AI LAB veri sözleşmesi. JSON karşılığı: schemas/ai-lab.schema.json */
+/** INNOLAB veri sözleşmesi. JSON karşılığı: schemas/ai-lab.schema.json */
 export type Kademe = 'ortaokul' | 'anadolu_lisesi' | 'mtal';
 export type Alan = 'kimya' | 'fizik' | 'biyoloji' | 'motor_otomotiv' | 'elektrik_elektronik' | 'robotik_mcu' | 'yazilim_ag' | 'isg_ortak';
 export type RiskSeviyesi = 'dusuk' | 'orta' | 'yuksek' | 'kritik_can_guvenligi';

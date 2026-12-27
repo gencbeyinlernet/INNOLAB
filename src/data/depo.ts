@@ -21,7 +21,7 @@ function oku(): Veri {
   return bos();
 }
 export function dogrula(x: any): Veri {
-  if (!x || x.v !== 1 || !['kullanicilar', 'siniflar', 'gorevler', 'denemeler', 'denetim'].every((k) => Array.isArray(x[k]))) throw new Error('Geçersiz AI LAB yedeği');
+  if (!x || x.v !== 1 || !['kullanicilar', 'siniflar', 'gorevler', 'denemeler', 'denetim'].every((k) => Array.isArray(x[k]))) throw new Error('Geçersiz INNOLAB yedeği');
   if (x.kullanicilar.some((u: any) => typeof u?.id !== 'string' || typeof u?.ad !== 'string' || !['ogrenci', 'ogretmen', 'yonetici'].includes(u?.rol))) throw new Error('Yedekte geçersiz kullanıcı kaydı var');
   return { ...bos(), ...x, ayar: { ...bos().ayar, ...x.ayar } };
 }

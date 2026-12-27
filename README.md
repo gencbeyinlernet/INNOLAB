@@ -1,4 +1,4 @@
-# AI LAB
+# INNOLAB
 
 Ortaokul, lise ve meslek lisesi için sanal laboratuvar. Tek dosyadır: `index.html`.
 

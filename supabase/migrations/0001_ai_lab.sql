@@ -1,4 +1,4 @@
--- AI LAB sunucu şeması. Yetki kararı istemcide değil, burada satır düzeyi güvenlik (RLS) ile verilir.
+-- INNOLAB sunucu şeması. Yetki kararı istemcide değil, burada satır düzeyi güvenlik (RLS) ile verilir.
 -- Rolü yalnızca aynı okulun yöneticisi değiştirebilir. anon rolü hiçbir tabloyu okuyamaz.
 create schema if not exists ozel;
 revoke all on schema ozel from public;

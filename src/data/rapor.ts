@@ -28,7 +28,7 @@ const sayfa = (baslik: string, govde: string) => `<!DOCTYPE html><html lang="tr"
 
 export function sinifRaporu(v: Veri, s: Sinif): string {
   const o = sinifOzeti(v, s);
-  return sayfa(`${s.ad} sınıf raporu`, `<p>${kac(v.ayar.okul || 'AI LAB')} · ${new Date().toLocaleString('tr-TR')}</p>
+  return sayfa(`${s.ad} sınıf raporu`, `<p>${kac(v.ayar.okul || 'INNOLAB')} · ${new Date().toLocaleString('tr-TR')}</p>
 <h2>Öğrenciler</h2>${tablo(['Öğrenci', 'Deneme', 'Doğrulanmış modül', 'Ortalama puan', 'Kritik olay', 'Şans şüphesi', 'Süre (dk)'], o.satirlar.map((x) => [x.ad, x.deneme, x.dogrulanmis, x.ort, x.kritik, x.supheli, x.sure_dk]))}
 <h2>Modüller</h2>${o.moduller.length ? tablo(['Modül', 'Deneme', 'Ortalama puan', 'Doğrulanmış öğrenci'], o.moduller.map((x) => [x.ad, x.deneme, x.ort, x.dogrulanmis])) : '<p>Tamamlanan deneme yok.</p>'}
 <h2>Sık görülen hatalar</h2>${o.hatalar.length ? tablo(['Kod', 'Olay', 'Öğrenci', 'Tekrar'], o.hatalar.map((x) => [x.kod, x.ad, x.ogrenci, x.adet])) : '<p>Kayıtlı olay yok.</p>'}

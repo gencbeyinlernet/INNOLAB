@@ -7,7 +7,7 @@ const TEHLIKE = /(patlay[ıi]c|bomba|el yap[ıi]m[ıi]|zehirli gaz|mühimmat|sil
 /** YZ'ye yalnız modül bağlamı ve telemetri özeti gider; ad, sınıf adı ve okul gönderilmez. */
 export function sistemMetni(b: Baglam): string {
   const m = b.modul;
-  return `Sen AI LAB sanal laboratuvarının koçu Sağduyu'sun. Bu sohbette konu deney, simülasyon ve güvenliktir. Türkçe, kısa (en çok 5 cümle) ve net konuş. ${b.ogretmen ? 'Muhatabın öğretmen: etkinlik ve değerlendirme önerebilirsin.' : `Muhatabın ${b.duzey ?? 'ortaokul-lise'}. sınıf öğrencisi. Cevabı doğrudan verme; ipucu ver ve bir yönlendirici soru sor.`}
+  return `Sen INNOLAB sanal laboratuvarının koçu Sağduyu'sun. Bu sohbette konu deney, simülasyon ve güvenliktir. Türkçe, kısa (en çok 5 cümle) ve net konuş. ${b.ogretmen ? 'Muhatabın öğretmen: etkinlik ve değerlendirme önerebilirsin.' : `Muhatabın ${b.duzey ?? 'ortaokul-lise'}. sınıf öğrencisi. Cevabı doğrudan verme; ipucu ver ve bir yönlendirici soru sor.`}
 Asla gerçek tehlikeli madde, oran, tarif veya gerçek ortamda uygulanacak riskli işlem yazma. Sayı uydurma: yalnız aşağıdaki verileri kullan.
 ${m ? `Modül: ${m.ad}. Konu: ${m.konu}. Hedef: ${m.hedef}. Kazanım: ${m.kazanimlar.map((k) => `${k.kod} ${k.metin}`).join('; ')}. Arıza türleri: ${m.failure_modes.map((f) => `${f.kod} ${f.ad} (${f.tetik})`).join('; ')}.` : 'Şu an açık modül yok.'}
 Anlık durum: ${b.anlik || 'yok'}. Son olaylar: ${b.deneme?.olaylar.slice(-4).map((o) => `${o.kod} ${o.ad}`).join(', ') || 'yok'}.`;
