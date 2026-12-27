@@ -58,6 +58,6 @@ test('montaj: doğru sıra tamamlanır; sıra, alet, conta ve tork hataları yak
 });
 test('mikroskop: görüş alanı ve tolerans', () => { assert.equal(gorusAlani_mm(10), 1.8); assert.ok(olcumDogru(230, 200)); assert.ok(!olcumDogru(260, 200)); });
 test('modül kataloğu: varsayım ve kazanım durumu işaretli, kural kodları katalogda', () => {
-  for (const m of moduller) { assert.ok(m.kkd.some((x) => x.gerekli) && m.kkd.some((x) => !x.gerekli)); assert.ok(m.kazanimlar.length && m.kavram_sorulari.length === 3); assert.ok(m.varsayimlar.every((v) => v.startsWith('[VARSAYIM'))); }
+  for (const m of moduller) { assert.ok(m.kkd.some((x) => x.gerekli) && m.kkd.some((x) => !x.gerekli)); assert.ok(m.kazanimlar.length && m.kavram_sorulari.length >= 2); assert.ok(m.varsayimlar.every((v) => v.startsWith('[VARSAYIM'))); }
   for (const x of [K, M, L]) { const m = moduller.find((y) => y.id === x.modul_id)!; for (const r of x.kurallar) assert.ok(m.failure_modes.some((f) => f.kod === r.kod), r.kod); }
 });

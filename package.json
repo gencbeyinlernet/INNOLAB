@@ -6,9 +6,10 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "npm run test:unit && npm run test:e2e",
+    "test": "npm run test:unit && npm run test:e2e && npm run test:dersler",
     "test:unit": "node --import tsx --test tests/*.test.ts",
     "test:e2e": "npm run build && node tests/e2e.mjs",
+    "test:dersler": "node tests/dersler.e2e.mjs",
     "test:db": "bash tests/db.sh",
     "build:schema": "ts-json-schema-generator -p src/types.ts -f tsconfig.json -t '*' --id ai-lab -o schemas/ai-lab.schema.json",
     "build:docs": "tsx scripts/belge.ts"

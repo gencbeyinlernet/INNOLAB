@@ -11,8 +11,8 @@ writeFileSync('index.html', `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>INNOLAB sanal atölye</title>
-<meta name="claude:search" content="Ortaokul, lise ve meslek lisesi için Türkçe sanal laboratuvar. Öğrenci kimya, devre, hücre, motor, batarya ve robot simülasyonlarını çalıştırır; telemetriyi izler, acil durdurma kullanır, rapor alır. Sarı-siyah atölye görünümü, 3B modeller, öğretmen ve yönetici panelleri. Diğer adları: virtual lab, deney simülatörü.">
-<meta name="description" content="Tehlikeli deneyleri güvenle yap: ortaokul, lise ve meslek lisesi için sanal laboratuvar ve atölye.">
+<meta name="claude:search" content="Ortaokul, lise ve meslek lisesi için Türkçe sanal laboratuvar. Fen, fizik, kimya, biyoloji, matematik, astronomi, bilişim, coğrafya, tarih, dil, sanat, müzik, spor ve meslek derslerinde çalışan simülasyonlar. Öğrenci değişkeni değiştirir, ölçümü izler, görevi çözer, rapor alır. Sarı-siyah atölye görünümü, 3B modeller, öğretmen ve yönetici panelleri. Diğer adları: virtual lab, deney simülatörü.">
+<meta name="description" content="Ortaokul, lise ve meslek lisesinin bütün dersleri için çalışan simülasyonlar ve sanal atölye.">
 <style>${css}</style>
 </head>
 <body>

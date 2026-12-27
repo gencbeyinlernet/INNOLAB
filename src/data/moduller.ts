@@ -1,4 +1,5 @@
 import type { KkdSecenek, LabModule, Kazanim, FailureMode, Alan } from '../types';
+import { kayitlar } from '../deney';
 
 const k = (id: string, ad: string, gerekli: boolean, neden: string): KkdSecenek => ({ id, ad, gerekli, neden });
 const f = (kod: string, ad: string, tetik: string, mekanizma: string): FailureMode => ({ kod, ad, tetik, mekanizma });
@@ -8,10 +9,10 @@ const MUF = (pid: number) => `https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=
 const DBF = 'https://meslek.meb.gov.tr/upload/dbf10/motorluarac.rar';
 const DOSYA = '[VARSAYIM: Yüklenen dosya bu dersin kazanımını içermiyor; modül proje tanımından türetildi, kazanım resmî MEB programından eklendi.]';
 
-export const moduller: LabModule[] = [
+const temel: LabModule[] = [
   {
     id: 'kim-ekzotermik', surum: '1.0.0', ad: 'Ekzotermik tepkime ve termal kaçak', ozet: 'Bir maddeyi diğerine kontrollü ekle. Isıyı soğutma ile dengede tut, kaçağı erken yakala.',
-    kademe: ['anadolu_lisesi', 'mtal'], siniflar: [11, 12], ders: 'Kimya', unite: 'Tepkimelerde enerji ve hız', konu: 'Tepkime ısısı ve hız ilişkisi',
+    kademe: ['anadolu_lisesi', 'mtal'], siniflar: [11, 12], ders: 'Kimya', dersler: ['kimya', 'isg'], unite: 'Tepkimelerde enerji ve hız', konu: 'Tepkime ısısı ve hız ilişkisi',
     alan: 'kimya', risk_seviyesi: 'kritik_can_guvenligi', simulasyon_tipi: 'deterministik_model', olcme_modu: 'parametrik_hedef', gorunum: 'canli', sure_dk: 20,
     araclar: ['Ceketli cam kap', 'Damlatma hunisi', 'Karıştırıcı', 'Sıcaklık ve basınç sensörü', 'Çeker ocak', 'E-Stop'],
     kaynak_dosya_kalemleri: ['termokupl-sensoru', 'basinc-yastigi-sensoru', 'guvenlik-gozlugu', 'havalandirma-fani', 'yangin-sondurucu'],
@@ -38,7 +39,7 @@ export const moduller: LabModule[] = [
   },
   {
     id: 'fiz-devre', surum: '1.0.0', ad: 'Elektrik devresi kurma', ozet: 'Tahtaya eleman yerleştir, akımı ölç. Seri ve paralel bağlamayı lamba sökerek sına.',
-    kademe: ['ortaokul', 'anadolu_lisesi', 'mtal'], siniflar: [6, 7, 8, 9, 10], ders: 'Fen Bilimleri / Fizik', unite: 'Elektrik', konu: 'Seri ve paralel bağlama, Ohm yasası',
+    kademe: ['ortaokul', 'anadolu_lisesi', 'mtal'], siniflar: [6, 7, 8, 9, 10], ders: 'Fen Bilimleri / Fizik', dersler: ['fizik', 'fen', 'elektrik'], unite: 'Elektrik', konu: 'Seri ve paralel bağlama, Ohm yasası',
     alan: 'fizik', risk_seviyesi: 'orta', simulasyon_tipi: 'deterministik_model', olcme_modu: 'parametrik_hedef', gorunum: 'devre', sure_dk: 20,
     araclar: ['Pil', 'Direnç', 'Lamba', 'Anahtar', 'Ampermetre', 'Sigorta'], kaynak_dosya_kalemleri: ['multimetre', 'direnc-seti', 'breadboard-buyuk', 'lab-guc-kaynagi', 'akim-sensoru-acs712'],
     kazanimlar: [
@@ -59,7 +60,7 @@ export const moduller: LabModule[] = [
   },
   {
     id: 'biy-hucre', surum: '1.0.0', ad: 'Mikroskopta hücre inceleme', ozet: 'Preparatı odakla, hücre boyunu ölç. Sonra 3B hücrede organelleri görevlerinden tanı.',
-    kademe: ['ortaokul', 'anadolu_lisesi'], siniflar: [5, 7, 9], ders: 'Fen Bilimleri / Biyoloji', unite: 'Hücre', konu: 'Bitki ve hayvan hücresi, organeller',
+    kademe: ['ortaokul', 'anadolu_lisesi'], siniflar: [5, 7, 9], ders: 'Fen Bilimleri / Biyoloji', dersler: ['biyoloji', 'fen', 'saglik'], unite: 'Hücre', konu: 'Bitki ve hayvan hücresi, organeller',
     alan: 'biyoloji', risk_seviyesi: 'dusuk', simulasyon_tipi: 'deterministik_model', olcme_modu: 'parametrik_hedef', gorunum: 'hucre', sure_dk: 20,
     araclar: ['Işık mikroskobu', 'Hazır preparat', '3B hücre modeli'], kaynak_dosya_kalemleri: ['usb-mikroskop', 'usb-mikroskop-kamerasi'],
     kazanimlar: [
@@ -78,7 +79,7 @@ export const moduller: LabModule[] = [
   },
   {
     id: 'oto-hararet', surum: '1.0.0', ad: 'Motor yağlama ve soğutma testi', ozet: 'Motoru dinamometrede çalıştır. Yağı ve soğutmayı boz, telemetriden arızayı teşhis et.',
-    kademe: ['mtal'], siniflar: [9, 10, 11, 12], ders: 'Motorlu Araçlar Teknolojisi', unite: 'Motor bakım ve onarım', konu: 'Yağlama ve soğutma sistemleri',
+    kademe: ['mtal'], siniflar: [9, 10, 11, 12], ders: 'Motorlu Araçlar Teknolojisi', dersler: ['motor', 'makine'], unite: 'Motor bakım ve onarım', konu: 'Yağlama ve soğutma sistemleri',
     alan: 'motor_otomotiv', risk_seviyesi: 'yuksek', simulasyon_tipi: 'deterministik_model', olcme_modu: 'ariza_izolasyonu', gorunum: 'canli', sure_dk: 25,
     araclar: ['Motor test standı', 'Dinamometre', 'Yağ basınç göstergesi', 'Sıcaklık sensörü', 'LOTO kilidi ve etiketi'],
     kaynak_dosya_kalemleri: ['can-bus-modulu', 'termokupl-sensoru', 'endustriyel-basinc-transduseri', 'yangin-sondurucu'],
@@ -107,7 +108,7 @@ export const moduller: LabModule[] = [
   },
   {
     id: 'oto-montaj', surum: '1.0.0', ad: 'Motor sökme ve takma', ozet: '11 parçayı doğru sırada, doğru aletle sök ve torkunda geri tak.',
-    kademe: ['mtal'], siniflar: [9, 10, 11], ders: 'Motorlu Araçlar Teknolojisi', unite: 'Motor mekaniği', konu: 'Motor parçaları, sökme ve takma sırası',
+    kademe: ['mtal'], siniflar: [9, 10, 11], ders: 'Motorlu Araçlar Teknolojisi', dersler: ['motor', 'makine'], unite: 'Motor mekaniği', konu: 'Motor parçaları, sökme ve takma sırası',
     alan: 'motor_otomotiv', risk_seviyesi: 'yuksek', simulasyon_tipi: 'durum_makinesi_prosedur', olcme_modu: 'isg_uyum', gorunum: 'montaj', sure_dk: 30,
     araclar: ['Lokma takımı', 'Buji lokması', 'Triger gergi anahtarı', 'Tork anahtarı'], kaynak_dosya_kalemleri: ['el-aletleri-seti', 'vida-civata-seti', 'is-eldiveni', 'organizer-kutusu'],
     kazanimlar: [
@@ -126,7 +127,7 @@ export const moduller: LabModule[] = [
   },
   {
     id: 'elk-lipo', surum: '1.0.0', ad: 'LiPo batarya güvenli şarj', ozet: 'Akımı ve gerilim sınırını ayarla. Ters kutup ve aşırı şarjın telemetrisini gör.',
-    kademe: ['mtal', 'anadolu_lisesi'], siniflar: [9, 10, 11, 12], ders: 'Batarya Teknolojisi / Elektrik-Elektronik', unite: 'Enerji depolama ve ölçme', konu: 'CC/CV şarj, akım ve ısı ilişkisi',
+    kademe: ['mtal', 'anadolu_lisesi'], siniflar: [9, 10, 11, 12], ders: 'Batarya Teknolojisi / Elektrik-Elektronik', dersler: ['elektrik', 'motor', 'isg'], unite: 'Enerji depolama ve ölçme', konu: 'CC/CV şarj, akım ve ısı ilişkisi',
     alan: 'elektrik_elektronik', risk_seviyesi: 'yuksek', simulasyon_tipi: 'deterministik_model', olcme_modu: 'parametrik_hedef', gorunum: 'canli', sure_dk: 15,
     araclar: ['LiPo hücre', 'Dengeli şarj cihazı', 'Multimetre', 'Yangına dayanıklı çanta'], kaynak_dosya_kalemleri: ['yedek-batarya-lipo', 'lipo-charger', 'lipo-guvenlik-cantasi', 'multimetre'],
     kazanimlar: [
@@ -150,7 +151,7 @@ export const moduller: LabModule[] = [
   },
   {
     id: 'rob-kod', surum: '1.0.0', ad: 'Robot programlama', ozet: 'Bloklarla robotu hedefe götür. Programın Python karşılığını yanında gör.',
-    kademe: ['ortaokul', 'anadolu_lisesi', 'mtal'], siniflar: [5, 6, 7, 8, 9], ders: 'Bilişim Teknolojileri ve Yazılım', unite: 'Algoritma ve robotik', konu: 'Döngü, koşul ve sensör',
+    kademe: ['ortaokul', 'anadolu_lisesi', 'mtal'], siniflar: [5, 6, 7, 8, 9], ders: 'Bilişim Teknolojileri ve Yazılım', dersler: ['bilisim', 'bilgisayar', 'tekno', 'otomasyon'], unite: 'Algoritma ve robotik', konu: 'Döngü, koşul ve sensör',
     alan: 'robotik_mcu', risk_seviyesi: 'dusuk', simulasyon_tipi: 'deterministik_model', olcme_modu: 'ariza_izolasyonu', gorunum: 'robot', sure_dk: 25,
     araclar: ['Tekerlekli robot', 'Ultrasonik mesafe sensörü', 'Blok editörü'], kaynak_dosya_kalemleri: ['mbot2', 'line-follower-robot-kit', 'arduino-full-set', 'robot-test-alani-halisi'],
     kazanimlar: [
@@ -168,18 +169,10 @@ export const moduller: LabModule[] = [
     senaryolar: [], gercek_fark: 'Gerçek robotta tekerlek kayması ve sensör gürültüsü oluşur.', varsayimlar: ['[VARSAYIM: Her kare 20 cm, pil 120 işlem kabul edildi.]'],
   },
 ];
+export const moduller: LabModule[] = [...temel, ...kayitlar.map((x) => x.modul)];
 export const modul = (id: string) => moduller.find((m) => m.id === id);
 
-export const alanAdi: Record<Alan, string> = { kimya: 'Kimya', fizik: 'Fizik', biyoloji: 'Biyoloji', motor_otomotiv: 'Motor ve otomotiv', elektrik_elektronik: 'Elektrik-elektronik', robotik_mcu: 'Robotik ve kodlama', yazilim_ag: 'Yazılım ve ağ', isg_ortak: 'İSG' };
+export const alanAdi: Record<Alan, string> = { kimya: 'Kimya', fizik: 'Fizik', biyoloji: 'Biyoloji', motor_otomotiv: 'Motor ve otomotiv', elektrik_elektronik: 'Elektrik-elektronik', robotik_mcu: 'Robotik ve kodlama', yazilim_ag: 'Yazılım ve ağ', isg_ortak: 'İş güvenliği', matematik: 'Matematik', astronomi: 'Astronomi', cografya: 'Coğrafya', tarih: 'Tarih', felsefe: 'Felsefe', dil: 'Dil', deger: 'Din ve değerler', sanat: 'Görsel sanatlar', muzik: 'Müzik', spor: 'Spor', tasarim: 'Tasarım', uretim: 'Makine ve üretim', gida_tarim: 'Gıda ve tarım', saglik: 'Sağlık', ulasim: 'Ulaşım' };
 export const riskAdi = { dusuk: 'Düşük risk', orta: 'Orta risk', yuksek: 'Yüksek risk', kritik_can_guvenligi: 'Can güvenliği' } as const;
 export const kademeAdi = { ortaokul: 'Ortaokul', anadolu_lisesi: 'Lise', mtal: 'Meslek lisesi' } as const;
 
-/** Yol haritası: henüz simülasyonu olmayan atölyeler. Arayüzde "planlandı" diye gösterilir, açılmaz. */
-export const planlanan: { ad: string; konular: string[] }[] = [
-  { ad: 'Makine ve üretim', konular: ['Teknik resim', 'Torna', 'Freze', 'CNC', 'Kaynak', 'Dişliler'] },
-  { ad: 'İnşaat ve mimarlık', konular: ['Betonarme', 'Kolon ve kiriş', 'Çatı', '3B bina', 'Yapı statiği'] },
-  { ad: 'Matematik', konular: ['Fonksiyon grafikleri', '3B geometri', 'Olasılık', 'Veri analizi'] },
-  { ad: 'Coğrafya ve yer bilimleri', konular: ['Deprem', 'Volkanizma', 'İklim', 'Erozyon', 'Harita ve ölçek'] },
-  { ad: 'Görsel sanatlar', konular: ['Perspektif', 'Renk teorisi', '3B modelleme', 'Animasyon'] },
-  { ad: 'Diğer meslek atölyeleri', konular: ['Gastronomi', 'Tekstil', 'Mobilya', 'Tarım', 'Sağlık', 'Güzellik', 'Turizm'] },
-];

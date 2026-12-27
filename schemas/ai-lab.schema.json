@@ -21,7 +21,22 @@
         "elektrik_elektronik",
         "robotik_mcu",
         "yazilim_ag",
-        "isg_ortak"
+        "isg_ortak",
+        "matematik",
+        "astronomi",
+        "cografya",
+        "tarih",
+        "felsefe",
+        "dil",
+        "deger",
+        "sanat",
+        "muzik",
+        "spor",
+        "tasarim",
+        "uretim",
+        "gida_tarim",
+        "saglik",
+        "ulasim"
       ],
       "type": "string"
     },
@@ -90,12 +105,10 @@
           "type": "number"
         },
         "secenekler": {
-          "description": "İki konumlu değişkenlerde [0 etiketi, 1 etiketi]",
+          "description": "Seçmeli değişkende 0, 1, 2… değerlerinin etiketleri",
           "items": {
             "type": "string"
           },
-          "maxItems": 2,
-          "minItems": 2,
           "type": "array"
         },
         "varsayilan": {
@@ -322,6 +335,12 @@
         "ders": {
           "type": "string"
         },
+        "dersler": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "failure_modes": {
           "items": {
             "$ref": "#/definitions/FailureMode"
@@ -343,7 +362,9 @@
             "devre",
             "hucre",
             "montaj",
-            "robot"
+            "robot",
+            "deney",
+            "diyalog"
           ],
           "type": "string"
         },
@@ -437,6 +458,7 @@
         "kademe",
         "siniflar",
         "ders",
+        "dersler",
         "unite",
         "konu",
         "alan",

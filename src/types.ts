@@ -1,6 +1,7 @@
 /** INNOLAB veri sözleşmesi. JSON karşılığı: schemas/ai-lab.schema.json */
 export type Kademe = 'ortaokul' | 'anadolu_lisesi' | 'mtal';
-export type Alan = 'kimya' | 'fizik' | 'biyoloji' | 'motor_otomotiv' | 'elektrik_elektronik' | 'robotik_mcu' | 'yazilim_ag' | 'isg_ortak';
+export type Alan = 'kimya' | 'fizik' | 'biyoloji' | 'motor_otomotiv' | 'elektrik_elektronik' | 'robotik_mcu' | 'yazilim_ag' | 'isg_ortak'
+  | 'matematik' | 'astronomi' | 'cografya' | 'tarih' | 'felsefe' | 'dil' | 'deger' | 'sanat' | 'muzik' | 'spor' | 'tasarim' | 'uretim' | 'gida_tarim' | 'saglik' | 'ulasim';
 export type RiskSeviyesi = 'dusuk' | 'orta' | 'yuksek' | 'kritik_can_guvenligi';
 export type SimulasyonTipi = 'deterministik_model' | 'hibrit_ai_senaryo' | 'durum_makinesi_prosedur';
 export type OlcmeModu = 'parametrik_hedef' | 'ariza_izolasyonu' | 'isg_uyum';
@@ -11,8 +12,8 @@ export type Aksiyon = 'uyar' | 'e_stop' | 'ceker_ocak_maks' | 'koruma_durdurma' 
 
 export interface Degisken {
   id: string; ad: string; birim: string; min: number; max: number; adim: number; varsayilan: number;
-  /** İki konumlu değişkenlerde [0 etiketi, 1 etiketi] */
-  secenekler?: [string, string];
+  /** Seçmeli değişkende 0, 1, 2… değerlerinin etiketleri */
+  secenekler?: string[];
 }
 export interface Kazanim {
   program: string; kod: string | null; metin: string;
@@ -26,9 +27,9 @@ export interface Senaryo { id: string; ad: string; aciklama: string; degerler: R
 
 export interface LabModule {
   id: string; surum: string; ad: string; ozet: string;
-  kademe: Kademe[]; siniflar: number[]; ders: string; unite: string; konu: string;
+  kademe: Kademe[]; siniflar: number[]; ders: string; /** src/data/dersler.ts kimlikleri; ilki ana derstir */ dersler: string[]; unite: string; konu: string;
   alan: Alan; risk_seviyesi: RiskSeviyesi; simulasyon_tipi: SimulasyonTipi; olcme_modu: OlcmeModu;
-  gorunum: 'canli' | 'devre' | 'hucre' | 'montaj' | 'robot';
+  gorunum: 'canli' | 'devre' | 'hucre' | 'montaj' | 'robot' | 'deney' | 'diyalog';
   sure_dk: number; araclar: string[]; kaynak_dosya_kalemleri: string[];
   kazanimlar: Kazanim[]; degiskenler: Degisken[]; failure_modes: FailureMode[];
   kkd: KkdSecenek[]; gorevler: string[]; hedef: string;

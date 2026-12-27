@@ -1,0 +1,12 @@
+import { fizik } from './fizik';
+import { kimya } from './kimya';
+import { biyoloji } from './biyoloji';
+import { matematik } from './matematik';
+import { bilisim } from './bilisim';
+import { cografya } from './cografya';
+import { sosyal } from './sosyal';
+import { sanat } from './sanat';
+import { meslek } from './meslek';
+export const kayitlar = [...fizik, ...kimya, ...biyoloji, ...matematik, ...bilisim, ...cografya, ...sosyal, ...sanat, ...meslek];
+export const deneyler = new Map(kayitlar.flatMap((x) => (x.deney ? [[x.modul.id, x.deney] as const] : [])));
+export const diyaloglar = new Map(kayitlar.flatMap((x) => (x.diyalog ? [[x.modul.id, x.diyalog] as const] : [])));

@@ -11,7 +11,9 @@ Ortaokul, lise ve meslek lisesi için sanal laboratuvar. Tek dosyadır: `index.h
 
 ## Modüller
 
-Ekzotermik tepkime, elektrik devresi, mikroskop ve 3B hücre, motor yağlama ve soğutma testi, 3B motor sökme-takma, LiPo şarj, robot programlama.
+99 atölye, 36 ders. Sitedeki **Ders haritası** sayfası her dersin laboratuvar ihtiyacını, simülasyon konularını ve atölyelerini gösterir. Tam liste: [Müfredat ve risk matrisi](docs/1-mufredat-risk-matrisi.md).
+
+Simülasyon gerçek deneyi tamamlar, yerine geçmez. Ders haritası pedagojik bir değerlendirmedir, resmî zorunluluk listesi değildir.
 
 ## Belgeler
 
