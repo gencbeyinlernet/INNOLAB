@@ -29,7 +29,7 @@ export interface LabModule {
   id: string; surum: string; ad: string; ozet: string;
   kademe: Kademe[]; siniflar: number[]; ders: string; /** src/data/dersler.ts kimlikleri; ilki ana derstir */ dersler: string[]; unite: string; konu: string;
   alan: Alan; risk_seviyesi: RiskSeviyesi; simulasyon_tipi: SimulasyonTipi; olcme_modu: OlcmeModu;
-  gorunum: 'canli' | 'devre' | 'hucre' | 'montaj' | 'robot' | 'deney' | 'diyalog';
+  gorunum: 'canli' | 'devre' | 'hucre' | 'montaj' | 'robot' | 'deney' | 'diyalog' | 'cumle';
   sure_dk: number; araclar: string[]; kaynak_dosya_kalemleri: string[];
   kazanimlar: Kazanim[]; degiskenler: Degisken[]; failure_modes: FailureMode[];
   kkd: KkdSecenek[]; gorevler: string[]; hedef: string;

@@ -72,11 +72,11 @@ const hac = dn({
   fark: 'Öğretim amaçlı sembolik haritadır; ibadetin yerine geçmez. Ayrıntılar için Diyanet kaynaklarına ve öğretmenine başvur.', varsay: ['Hac sırası, temettu haccındaki temel duraklarla sadeleştirildi. Mezhep ve hac türüne göre ayrıntı değişebilir.'],
 });
 
-const sahne = (arka: (k: Kalem, t: number) => void, a: string, b: string): Diyalog['simge'] => ({ k, i, n, t, tamam }) => { arka(k, t); const s = Math.sin(t * 5) * 4; k.kisi(300, 470 + (i % 2 ? 0 : s), 270, a); k.kisi(700, 470 + (i % 2 ? s : 0), 270, b, '#c98d63'); for (const x of [300, 700]) { k.daire(x - 13, 247, 4, R.ink); k.daire(x + 13, 247, 4, R.ink); k.dilim(x, 256, 13, .3, 2.8, null, R.ink, 3); } const bx = i % 2 ? 600 : 400; k.kutu(bx - 70, 110, 140, 64, R.bey, R.ink, 26, 4); for (let j = 0; j < 3; j++) k.daire(bx - 28 + j * 28, 142 + Math.sin(t * 6 + j) * 5, 7, R.ink); for (let j = 0; j < n; j++) k.daire(500 + (j - (n - 1) / 2) * 34, 560, 10, j < i || tamam ? R.yes : R.bey, R.ink, 3); if (tamam) k.yaz('✓', 500, 300, 90, R.yes); };
-const oda = (duvar: string, zem: string, ek?: (k: Kalem, t: number) => void) => (k: Kalem, t: number) => { k.zemin(duvar); k.kutu(0, 440, 1000, 160, zem); ek?.(k, t); };
+export const sahne = (arka: (k: Kalem, t: number) => void, a: string, b: string): Diyalog['simge'] => ({ k, i, n, t, tamam }) => { arka(k, t); const s = Math.sin(t * 5) * 4; k.kisi(300, 470 + (i % 2 ? 0 : s), 270, a); k.kisi(700, 470 + (i % 2 ? s : 0), 270, b, '#c98d63'); for (const x of [300, 700]) { k.daire(x - 13, 247, 4, R.ink); k.daire(x + 13, 247, 4, R.ink); k.dilim(x, 256, 13, .3, 2.8, null, R.ink, 3); } const bx = i % 2 ? 600 : 400; k.kutu(bx - 70, 110, 140, 64, R.bey, R.ink, 26, 4); for (let j = 0; j < 3; j++) k.daire(bx - 28 + j * 28, 142 + Math.sin(t * 6 + j) * 5, 7, R.ink); for (let j = 0; j < n; j++) k.daire(500 + (j - (n - 1) / 2) * 34, 560, 10, j < i || tamam ? R.yes : R.bey, R.ink, 3); if (tamam) k.yaz('✓', 500, 300, 90, R.yes); };
+export const oda = (duvar: string, zem: string, ek?: (k: Kalem, t: number) => void) => (k: Kalem, t: number) => { k.zemin(duvar); k.kutu(0, 440, 1000, 160, zem); ek?.(k, t); };
 const A = (kim: string, de: string, cev: string | undefined, ...sec: Adim['sec']): Adim => ({ kim, de, cev, sec });
 const D_ = true;
-const ortakD = { kkd: 'ses' as const, fark: 'Hazır seçenekli bir alıştırmadır. Gerçek konuşmada söz akışı değişir; arkadaşınla canlı da dene.' };
+export const ortakD = { kkd: 'ses' as const, fark: 'Hazır seçenekli bir alıştırmadır. Gerçek konuşmada söz akışı değişir; arkadaşınla canlı da dene.' };
 
 const turkce = dy({ ...ortakD,
   id: 'dil-turkce', ad: 'Türkçe: etkili iletişim', ozet: 'Bir anlaşmazlığı ve bir sunumu dinleyerek, saygılı ve kanıtlı konuşarak yönet.', dersler: ['turkce', 'felsefe'], alan: 'dil', sinif: [5, 6, 7, 8, 9], konu: 'Konuşma ve dinleme', kaz: ['T.K.1'], dil: 'tr-TR', ortam: 'Okul',
@@ -111,7 +111,7 @@ const ingilizce = dy({ ...ortakD,
   soru: [['"Turn left" ne demektir?', 'Sola dön', 'Düz git', 'Sağa dön', 'left sol, right sağ demektir.'], ['Hangisi daha kibardır?', 'Could you help me, please?', 'Help me now', 'You must help', '"Could you" rica bildirir.']] });
 
 const almanca = dy({ ...ortakD,
-  id: 'dil-almanca', ad: 'Almanca: tanışma ve fırın', ozet: 'Kendini tanıt, fırından alışveriş yap; cümleleri dinleyip tekrar et.', dersler: ['almanca'], alan: 'dil', sinif: [5, 6, 7, 8, 9], konu: 'Sprechen und Hören', kaz: [['Almanca', 'Kendini tanıtma ve basit alışveriş konuşması (A1)']], dil: 'de-DE', ortam: 'Berlin',
+  id: 'dil-almanca', ad: 'Almanca: tanışma ve fırın', ozet: 'Kendini tanıt, fırından alışveriş yap; cümleleri dinleyip tekrar et.', dersler: ['almanca'], alan: 'dil', sinif: [5, 6, 7, 8, 9], konu: 'Sprechen und Hören', kaz: ['DE.5.1.SP3.3', 'DE.8.3.SP3.3'], dil: 'de-DE', ortam: 'Berlin',
   simge: sahne(oda('#f1e3c6', '#a98156', (k) => { k.kutu(400, 330, 200, 110, '#8a5a2b', R.ink, 6, 4); for (let i = 0; i < 4; i++) k.elips(430 + i * 46, 312, 24, 15, '#d99a4e', R.ink, 3); }), R.yes, R.kir),
   tur: [{ ad: 'Yeni arkadaşınla tanış', adim: [
     A('Lena', 'Hallo! Wie heißt du?', 'Merhaba! Adın ne?', ['Hallo! Ich heiße Deniz. Und du?', 'Doğru; soruyu geri de sordun.', D_], ['Ich bin gut.', 'Nasıl olduğunu sormadı.'], ['Du heißt Deniz.', '"Senin adın" dedin.']),
@@ -127,7 +127,7 @@ const almanca = dy({ ...ortakD,
   soru: [['"ß" harfi nasıl okunur?', 's', 'b', 'z', '"heißen" sözcüğünde s sesi verir.'], ['Resmî konuşmada "siz" hangisidir?', 'Sie', 'du', 'ihr', 'Büyük harfle yazılan Sie resmîdir.']] });
 
 const arapca = dy({ ...ortakD,
-  id: 'dil-arapca', ad: 'Arapça: tanışma ve çarşı', ozet: 'Selamlaş, kendini tanıt ve çarşıda fiyat sor.', dersler: ['arapca', 'din'], alan: 'dil', sinif: [5, 6, 7, 8, 9], konu: 'Konuşma ve dinleme', kaz: [['Arapça', 'Selamlaşma, tanışma ve alışveriş konuşması (A1)']], dil: 'ar-SA', ortam: 'Çarşı',
+  id: 'dil-arapca', ad: 'Arapça: tanışma ve çarşı', ozet: 'Selamlaş, kendini tanıt ve çarşıda fiyat sor.', dersler: ['arapca', 'din'], alan: 'dil', sinif: [5, 6, 7, 8, 9], konu: 'Konuşma ve dinleme', kaz: ['ARP.5.1.5.3', 'ARP.7.2.5.3'], dil: 'ar-SA', ortam: 'Çarşı',
   simge: sahne(oda('#f0dcb8', '#b98d55', (k) => { for (let i = 0; i < 5; i++) k.kutu(i * 200, 40, 100, 60, i % 2 ? R.kir : R.yes); for (let i = 0; i < 5; i++) k.kutu(100 + i * 200, 40, 100, 60, R.bey); for (let i = 0; i < 6; i++) k.daire(420 + i * 32, 420, 17, R.tur, R.ink, 2); }), '#3b6f6a', '#8a5a2b'),
   tur: [{ ad: 'Selamlaş ve tanış', adim: [
     A('أحمد', 'السَّلَامُ عَلَيْكُمْ', 'es-selâmu aleykum: Selam size', ['وَعَلَيْكُمُ السَّلَامُ', 've aleykumu’s-selâm: doğru karşılık.', D_], ['مَعَ السَّلَامَةِ', 'mea’s-selâme: "Güle güle" demektir.'], ['شُكْرًا', 'şukran: "Teşekkürler" demektir.']),
@@ -143,7 +143,7 @@ const arapca = dy({ ...ortakD,
   soru: [['"شُكْرًا" ne demektir?', 'Teşekkürler', 'Merhaba', 'Lütfen', 'Türkçedeki "şükran" ile aynı köktendir.'], ['"كَيْفَ" hangi soruyu sorar?', 'Nasıl', 'Kim', 'Nerede', 'keyfe hâluke: Nasılsın?']] });
 
 const fransizca = dy({ ...ortakD,
-  id: 'dil-fransizca', ad: 'Fransızca: tanışma ve kafe', ozet: 'Kendini tanıt ve sipariş ver; nazal sesleri dinleyip tekrar et.', dersler: ['fransizca'], alan: 'dil', sinif: [5, 6, 7, 8, 9], konu: 'Parler et écouter', kaz: [['Fransızca', 'Tanışma ve sipariş verme konuşması (A1)']], dil: 'fr-FR', ortam: 'Paris',
+  id: 'dil-fransizca', ad: 'Fransızca: tanışma ve kafe', ozet: 'Kendini tanıt ve sipariş ver; nazal sesleri dinleyip tekrar et.', dersler: ['fransizca'], alan: 'dil', sinif: [5, 6, 7, 8, 9], konu: 'Parler et écouter', kaz: ['A1.1 Thème 2', 'A1.1 Thème 7'], dil: 'fr-FR', ortam: 'Paris',
   simge: sahne(oda('#dfe6f3', '#b9a58a', (k) => { k.yol([[430, 440], [485, 60], [515, 60], [570, 440]], R.gri, 7); k.cizgi(455, 300, 545, 300, R.gri, 7); k.cizgi(470, 200, 530, 200, R.gri, 7); }), '#1f3f8a', '#b03a5b'),
   tur: [{ ad: 'Yeni arkadaşınla tanış', adim: [
     A('Chloé', 'Salut ! Comment tu t’appelles ?', 'Selam! Adın ne?', ['Salut ! Je m’appelle Deniz. Et toi ?', 'Doğru; soruyu geri sordun.', D_], ['Je suis bien.', 'Adını söylemedin.'], ['Tu t’appelles Deniz.', '"Senin adın" dedin.']),

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { LabModule } from '../types';
-import { deneyler, diyaloglar } from '../deney';
+import { cumleler, deneyler, diyaloglar } from '../deney';
+import { trenCiz } from '../deney/cumle';
 import { baslangic } from '../deney/tip';
 import { Kalem, R } from '../deney/kalem';
 import { THREE } from './sahne3b';
@@ -27,8 +28,8 @@ export function Resim({ m }: { m: LabModule }) {
   useEffect(() => {
     const c = cv.current!; const gz = new IntersectionObserver((e) => {
       if (!e.some((x) => x.isIntersecting)) return; gz.disconnect(); const x = c.getContext('2d')!, w = c.width = 640, h = c.height = 384;
-      try { const d = deneyler.get(m.id), y = diyaloglar.get(m.id); if (d?.uc) return ucCiz(x, w, h, m.id); x.setTransform(w / 1000, 0, 0, h / 600, 0, 0); const k = new Kalem(x, .64);
-        if (d) { x.fillStyle = '#eef1f3'; x.fillRect(0, 0, 1000, 600); const g = { ...baslangic(d), ...d.gorev[0].kur?.g, ...d.gorev[0].coz.g }, s = (d.gorev[0].kur?.s ?? d.ilk)?.(); d.ciz!({ k, g, s, o: d.hesap(g, s), t: 2.3 }); } else if (y) y.simge({ k, i: 1, n: 4, t: .4, tamam: false }); else cizimler[m.id]?.(k);
+      try { const d = deneyler.get(m.id), y = diyaloglar.get(m.id), z = cumleler.get(m.id)?.tur[0].s[0]; if (d?.uc) return ucCiz(x, w, h, m.id); x.setTransform(w / 1000, 0, 0, h / 600, 0, 0); const k = new Kalem(x, .64);
+        if (d) { x.fillStyle = '#eef1f3'; x.fillRect(0, 0, 1000, 600); const g = { ...baslangic(d), ...d.gorev[0].kur?.g, ...d.gorev[0].coz.g }, s = (d.gorev[0].kur?.s ?? d.ilk)?.(); d.ciz!({ k, g, s, o: d.hesap(g, s), t: 2.3 }); } else if (y) y.simge({ k, i: 1, n: 4, t: .4, tamam: false }); else if (z) trenCiz(k, z, z.soz.map((s) => s[0]), true, 0, m.id === 'dil-ar-cumle'); else cizimler[m.id]?.(k);
       } catch { /* resim süstür, kart çalışmaya devam eder */ }
     }, { rootMargin: '300px' }); gz.observe(c); return () => gz.disconnect();
   }, [m]);

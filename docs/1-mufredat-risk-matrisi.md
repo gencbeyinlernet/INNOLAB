@@ -74,6 +74,26 @@ Bu dosya `npm run build:docs` ile `src/data/moduller.ts` verisinden üretilir.
 | Arapça: tanışma ve çarşı (`dil-arapca`) | Ortaokul, Lise, MTAL; 5, 6, 7, 8, 9 | Düşük | `durum_makinesi_prosedur`, `isg_uyum` | İki durumu en çok birer hatayla tamamla |
 | Fransızca: tanışma ve kafe (`dil-fransizca`) | Ortaokul, Lise, MTAL; 5, 6, 7, 8, 9 | Düşük | `durum_makinesi_prosedur`, `isg_uyum` | İki durumu en çok birer hatayla tamamla |
 | Siber güvenlik: oltalama (`bil-siber`) | Ortaokul, Lise, MTAL; 5, 6, 7, 8, 9 | Düşük | `durum_makinesi_prosedur`, `isg_uyum` | İki durumu en çok birer hatayla tamamla |
+| İngilizce: okul ve günlük düzen (`dil-en-okul`) | Ortaokul, Lise, MTAL; 6, 7, 8, 9, 10 | Düşük | `durum_makinesi_prosedur`, `isg_uyum` | İki durumu en çok birer hatayla tamamla |
+| İngilizce: istasyon ve otel (`dil-en-yolculuk`) | Ortaokul, Lise, MTAL; 7, 8, 9, 10, 11 | Düşük | `durum_makinesi_prosedur`, `isg_uyum` | İki durumu en çok birer hatayla tamamla |
+| İngilizce: doktor ve eczane (`dil-en-saglik`) | Ortaokul, Lise, MTAL; 8, 9, 10, 11 | Düşük | `durum_makinesi_prosedur`, `isg_uyum` | İki durumu en çok birer hatayla tamamla |
+| İngilizce: telefon ve davet (`dil-en-davet`) | Ortaokul, Lise, MTAL; 6, 7, 8, 9, 10 | Düşük | `durum_makinesi_prosedur`, `isg_uyum` | İki durumu en çok birer hatayla tamamla |
+| İngilizce: cümle kurma (`dil-en-cumle`) | Ortaokul, Lise, MTAL; 5, 6, 7, 8, 9 | Düşük | `durum_makinesi_prosedur`, `parametrik_hedef` | İki bölümü en çok birer hatayla tamamla |
+| Almanca: okul ve günlük düzen (`dil-de-okul`) | Ortaokul, Lise, MTAL; 5, 6, 7, 8, 9 | Düşük | `durum_makinesi_prosedur`, `isg_uyum` | İki durumu en çok birer hatayla tamamla |
+| Almanca: istasyon ve yol tarifi (`dil-de-yolculuk`) | Ortaokul, Lise, MTAL; 6, 7, 8, 9, 10 | Düşük | `durum_makinesi_prosedur`, `isg_uyum` | İki durumu en çok birer hatayla tamamla |
+| Almanca: doktor ve eczane (`dil-de-saglik`) | Ortaokul, Lise, MTAL; 7, 8, 9, 10 | Düşük | `durum_makinesi_prosedur`, `isg_uyum` | İki durumu en çok birer hatayla tamamla |
+| Almanca: telefon ve davet (`dil-de-davet`) | Ortaokul, Lise, MTAL; 7, 8, 9, 10 | Düşük | `durum_makinesi_prosedur`, `isg_uyum` | İki durumu en çok birer hatayla tamamla |
+| Almanca: cümle kurma (`dil-de-cumle`) | Ortaokul, Lise, MTAL; 5, 6, 7, 8, 9 | Düşük | `durum_makinesi_prosedur`, `parametrik_hedef` | İki bölümü en çok birer hatayla tamamla |
+| Fransızca: okul ve günlük düzen (`dil-fr-okul`) | Ortaokul, Lise, MTAL; 5, 6, 7, 8, 9, 10 | Düşük | `durum_makinesi_prosedur`, `isg_uyum` | İki durumu en çok birer hatayla tamamla |
+| Fransızca: istasyon ve otel (`dil-fr-yolculuk`) | Ortaokul, Lise, MTAL; 6, 7, 8, 9, 10 | Düşük | `durum_makinesi_prosedur`, `isg_uyum` | İki durumu en çok birer hatayla tamamla |
+| Fransızca: doktor ve eczane (`dil-fr-saglik`) | Ortaokul, Lise, MTAL; 7, 8, 9, 10 | Düşük | `durum_makinesi_prosedur`, `isg_uyum` | İki durumu en çok birer hatayla tamamla |
+| Fransızca: telefon ve davet (`dil-fr-davet`) | Ortaokul, Lise, MTAL; 6, 7, 8, 9, 10 | Düşük | `durum_makinesi_prosedur`, `isg_uyum` | İki durumu en çok birer hatayla tamamla |
+| Fransızca: cümle kurma (`dil-fr-cumle`) | Ortaokul, Lise, MTAL; 5, 6, 7, 8, 9 | Düşük | `durum_makinesi_prosedur`, `parametrik_hedef` | İki bölümü en çok birer hatayla tamamla |
+| Arapça: okul ve günlük düzen (`dil-ar-okul`) | Ortaokul, Lise, MTAL; 6, 7, 8, 9 | Düşük | `durum_makinesi_prosedur`, `isg_uyum` | İki durumu en çok birer hatayla tamamla |
+| Arapça: yolculuk ve yol tarifi (`dil-ar-yolculuk`) | Ortaokul, Lise, MTAL; 7, 8, 9, 10 | Düşük | `durum_makinesi_prosedur`, `isg_uyum` | İki durumu en çok birer hatayla tamamla |
+| Arapça: doktor ve eczane (`dil-ar-saglik`) | Ortaokul, Lise, MTAL; 8, 9, 10 | Düşük | `durum_makinesi_prosedur`, `isg_uyum` | İki durumu en çok birer hatayla tamamla |
+| Arapça: telefon ve davet (`dil-ar-davet`) | Ortaokul, Lise, MTAL; 8, 9, 10 | Düşük | `durum_makinesi_prosedur`, `isg_uyum` | İki durumu en çok birer hatayla tamamla |
+| Arapça: cümle kurma (`dil-ar-cumle`) | Ortaokul, Lise, MTAL; 5, 6, 7, 8, 9 | Düşük | `durum_makinesi_prosedur`, `parametrik_hedef` | İki bölümü en çok birer hatayla tamamla |
 | Perspektif çizimi (`san-perspektif`) | Ortaokul, Lise, MTAL; 7, 8, 9, 10 | Düşük | `deterministik_model`, `parametrik_hedef` | 3 görev, sonuncusu doğrulama |
 | Renk uyumu ve kontrast (`san-renk`) | Ortaokul, Lise, MTAL; 5, 6, 7, 8, 9, 10 | Düşük | `deterministik_model`, `parametrik_hedef` | 3 görev, sonuncusu doğrulama |
 | Fotoğrafta pozlama (`san-pozlama`) | Lise, MTAL; 9, 10, 11 | Düşük | `deterministik_model`, `parametrik_hedef` | 3 görev, sonuncusu doğrulama |
@@ -1615,7 +1635,8 @@ Bu dosya `npm run build:docs` ile `src/data/moduller.ts` verisinden üretilir.
 
 **Kazanımlar**
 
-- [VARSAYIM: kod doğrulanmalı] (Almanca): Kendini tanıtma ve basit alışveriş konuşması (A1)
+- DE.5.1.SP3.3 (Almanca (5-8)): Die Schüler können kurze Aussagen und einfache Dialoge situationsgerecht organisieren und gelernte Redemittel in neuen Kommunikationssituationen anwenden. [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=2023)
+- DE.8.3.SP3.3 (Almanca (5-8)): Die Schüler können ihren mündlichen Beitrag zum Thema Rund ums Kochen sinnvoll strukturieren und relevante Inhalte auswählen. [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=2023)
 
 **Değişkenler**
 
@@ -1632,7 +1653,8 @@ Bu dosya `npm run build:docs` ile `src/data/moduller.ts` verisinden üretilir.
 
 **Kazanımlar**
 
-- [VARSAYIM: kod doğrulanmalı] (Arapça): Selamlaşma, tanışma ve alışveriş konuşması (A1)
+- ARP.5.1.5.3 (Arapça (ortaokul, İHO)): Selamlaşma, tanışma ve vedalaşmayla ilgili konuşmalarında taklit ederek sözlü içerik oluşturabilme [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=2027)
+- ARP.7.2.5.3 (Arapça (ortaokul, İHO)): Alışverişle ilgili konuşmalarında taklit ederek sözlü içerik oluşturabilme [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=2027)
 
 **Değişkenler**
 
@@ -1649,7 +1671,8 @@ Bu dosya `npm run build:docs` ile `src/data/moduller.ts` verisinden üretilir.
 
 **Kazanımlar**
 
-- [VARSAYIM: kod doğrulanmalı] (Fransızca): Tanışma ve sipariş verme konuşması (A1)
+- A1.1 Thème 2 (Fransızca): L’éducation: Répondre à des questions personnelles. Utiliser des expressions élémentaires de salutations et de congé. [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=341)
+- A1.1 Thème 7 (Fransızca): La communication: Commander un repas. [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=341)
 
 **Değişkenler**
 
@@ -1678,6 +1701,366 @@ Bu dosya `npm run build:docs` ile `src/data/moduller.ts` verisinden üretilir.
 | --- | --- | --- | --- |
 
 **Gerçekten farkı:** Mesajlar kurgudur. Gerçek durumda ailene ve öğretmenine söyle; ihbarweb.org.tr üzerinden bildirim yapılabilir.
+
+## İngilizce: okul ve günlük düzen
+
+**Kazanımlar**
+
+- ENG.9.2.S3 (İngilizce): Students can produce meaningful and accurate spoken content related to the current theme on 'classroom life with classmates, friendships, daily and study routines, habits, and activities' [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=1906)
+- ENG.9.1.P1 (İngilizce): Students can select and use target phonological aspects such as pronunciation and intonation (telaffuz becerisi) [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=1906)
+
+**Değişkenler**
+
+Öğrencinin yazdığı blok programı.
+
+**Arıza türleri**
+
+| Kod | Arıza | Tetik | Mekanizma |
+| --- | --- | --- | --- |
+
+**Gerçekten farkı:** Hazır seçenekli bir alıştırmadır. Gerçek konuşmada söz akışı değişir; arkadaşınla canlı da dene.
+
+## İngilizce: istasyon ve otel
+
+**Kazanımlar**
+
+- ENG.7.5.S3 (İngilizce): Students can produce meaningful and accurate spoken content related to the current theme on 'life in the neighbourhood and city including social life with public services in the neighbourhood and city; life in different kinds of cities' [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=1903)
+- ENG.9.1.P1 (İngilizce): Students can select and use target phonological aspects such as pronunciation and intonation (telaffuz becerisi) [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=1906)
+
+**Değişkenler**
+
+Öğrencinin yazdığı blok programı.
+
+**Arıza türleri**
+
+| Kod | Arıza | Tetik | Mekanizma |
+| --- | --- | --- | --- |
+
+**Gerçekten farkı:** Hazır seçenekli bir alıştırmadır. Gerçek konuşmada söz akışı değişir; arkadaşınla canlı da dene.
+
+## İngilizce: doktor ve eczane
+
+**Kazanımlar**
+
+- ENG.10.3.S3 (İngilizce): Students can produce meaningful and accurate spoken content related to the current theme on 'personal life and well-being with body parts, human illnesses and diseases; human nature and human well-being today and in the future; fashion and personal fashion preferences' [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=1906)
+- ENG.9.1.P1 (İngilizce): Students can select and use target phonological aspects such as pronunciation and intonation (telaffuz becerisi) [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=1906)
+
+**Değişkenler**
+
+Öğrencinin yazdığı blok programı.
+
+**Arıza türleri**
+
+| Kod | Arıza | Tetik | Mekanizma |
+| --- | --- | --- | --- |
+
+**Gerçekten farkı:** Hazır seçenekli bir dil alıştırmasıdır, sağlık önerisi değildir. Gerçek şikâyette bir yetişkine ve sağlık kuruluşuna başvur.
+
+## İngilizce: telefon ve davet
+
+**Kazanımlar**
+
+- ENG.7.1.S3 (İngilizce): Students can produce meaningful and accurate spoken content related to the current theme on 'school life and education with extra-curricular activities at school; competitions and celebrations at school; national days and celebrations' [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=1903)
+- ENG.9.1.P1 (İngilizce): Students can select and use target phonological aspects such as pronunciation and intonation (telaffuz becerisi) [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=1906)
+
+**Değişkenler**
+
+Öğrencinin yazdığı blok programı.
+
+**Arıza türleri**
+
+| Kod | Arıza | Tetik | Mekanizma |
+| --- | --- | --- | --- |
+
+**Gerçekten farkı:** Hazır seçenekli bir alıştırmadır. Gerçek konuşmada söz akışı değişir; arkadaşınla canlı da dene.
+
+## İngilizce: cümle kurma
+
+**Kazanımlar**
+
+- ENG.9.2.G1 (İngilizce): Students can select and use target grammatical language items efficiently, effectively, and accurately, based on the current content about 'classroom life with classmates, friendships, daily and study routines, habits, and activities' [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=1906)
+
+**Değişkenler**
+
+Öğrencinin yazdığı blok programı.
+
+**Arıza türleri**
+
+| Kod | Arıza | Tetik | Mekanizma |
+| --- | --- | --- | --- |
+
+**Gerçekten farkı:** Hazır seçenekli bir alıştırmadır. Gerçek konuşmada söz akışı değişir; arkadaşınla canlı da dene.
+
+## Almanca: okul ve günlük düzen
+
+**Kazanımlar**
+
+- DE.5.5.SP3.3 (Almanca (5-8)): Die Schüler können über ihren Stundenplan und Schulalltag sprechen, einfache Dialoge führen und ihre mündliche Leistung reflektieren. [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=2023)
+- DE.6.2.SP3.3 (Almanca (5-8)): Die Schüler können strukturiert über ihren Tagesablauf berichten. Sie können mit Mitschülern ihren Tagesablauf austauschen und reflektieren ihre mündliche Ausdrucksfähigkeit. [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=2023)
+
+**Değişkenler**
+
+Öğrencinin yazdığı blok programı.
+
+**Arıza türleri**
+
+| Kod | Arıza | Tetik | Mekanizma |
+| --- | --- | --- | --- |
+
+**Gerçekten farkı:** Hazır seçenekli bir alıştırmadır. Gerçek konuşmada söz akışı değişir; arkadaşınla canlı da dene.
+
+## Almanca: istasyon ve yol tarifi
+
+**Kazanımlar**
+
+- DE.7.6.SP3.3 (Almanca (5-8)): Die Schüler können Inhalte zu den Themen Reiseziele und Reisevorbereitungen sinnvoll organisieren und in einfachen Sprechsituationen klar und situationsgerecht anwenden. [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=2023)
+- DE.6.5.SP3.3 (Almanca (5-8)): Die Schüler können klar und verständlich über Wegbeschreibungen, Orte und Geschäfte in ihrer Umgebung sprechen und können passende Redemittel anwenden. [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=2023)
+
+**Değişkenler**
+
+Öğrencinin yazdığı blok programı.
+
+**Arıza türleri**
+
+| Kod | Arıza | Tetik | Mekanizma |
+| --- | --- | --- | --- |
+
+**Gerçekten farkı:** Hazır seçenekli bir alıştırmadır. Gerçek konuşmada söz akışı değişir; arkadaşınla canlı da dene.
+
+## Almanca: doktor ve eczane
+
+**Kazanımlar**
+
+- DE.7.4.SP3.3 (Almanca (5-8)): Die Schüler können Inhalte zum Thema Körper und Gesundheit sinnvoll organisieren und in einfachen Sprechsituationen anwenden. [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=2023)
+
+**Değişkenler**
+
+Öğrencinin yazdığı blok programı.
+
+**Arıza türleri**
+
+| Kod | Arıza | Tetik | Mekanizma |
+| --- | --- | --- | --- |
+
+**Gerçekten farkı:** Hazır seçenekli bir dil alıştırmasıdır, sağlık önerisi değildir. Gerçek şikâyette bir yetişkine ve sağlık kuruluşuna başvur.
+
+## Almanca: telefon ve davet
+
+**Kazanımlar**
+
+- DE.8.2.SP3.3 (Almanca (5-8)): Die Schüler können Inhalte zum Thema besondere Tage und Traditionen in Türkiye sinnvoll organisieren und in kurzen Sprechsituationen korrekt und zusammenhängend ausdrücken. [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=2023)
+- DE.8.4.SP3.3 (Almanca (5-8)): Die Schüler können ihren mündlichen Beitrag zum Thema Medien und Kommunikation sinnvoll strukturieren und relevante Inhalte auswählen. [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=2023)
+
+**Değişkenler**
+
+Öğrencinin yazdığı blok programı.
+
+**Arıza türleri**
+
+| Kod | Arıza | Tetik | Mekanizma |
+| --- | --- | --- | --- |
+
+**Gerçekten farkı:** Hazır seçenekli bir alıştırmadır. Gerçek konuşmada söz akışı değişir; arkadaşınla canlı da dene.
+
+## Almanca: cümle kurma
+
+**Kazanımlar**
+
+- DE.5.5.G1.1 (Almanca (5-8)): Die Schüler können grundlegende grammatische Strukturen im Zusammenhang mit dem Schulalltag erkennen und sie können diese in einfachen Sätzen korrekt anwenden. [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=2023)
+- DE.6.2.G1.1 (Almanca (5-8)): Die Schüler können zielgerichtet die grammatischen Strukturen erkennen und verwenden, um den Tagesablauf sprachlich korrekt und situationsangemessen zu beschreiben. [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=2023)
+
+**Değişkenler**
+
+Öğrencinin yazdığı blok programı.
+
+**Arıza türleri**
+
+| Kod | Arıza | Tetik | Mekanizma |
+| --- | --- | --- | --- |
+
+**Gerçekten farkı:** Hazır seçenekli bir alıştırmadır. Gerçek konuşmada söz akışı değişir; arkadaşınla canlı da dene.
+
+## Fransızca: okul ve günlük düzen
+
+**Kazanımlar**
+
+- A1.1 Thème 2 (Fransızca): L’éducation: Répondre à des questions personnelles. Utiliser des expressions élémentaires de salutations et de congé. [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=341)
+
+**Değişkenler**
+
+Öğrencinin yazdığı blok programı.
+
+**Arıza türleri**
+
+| Kod | Arıza | Tetik | Mekanizma |
+| --- | --- | --- | --- |
+
+**Gerçekten farkı:** Hazır seçenekli bir alıştırmadır. Gerçek konuşmada söz akışı değişir; arkadaşınla canlı da dene.
+
+## Fransızca: istasyon ve otel
+
+**Kazanımlar**
+
+- A1.1 Thème 6 (Fransızca): Les rêves et les plans: Se débrouiller avec les nombres, les quantités, l’argent et l’heure. Demander et indiquer le prix. [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=341)
+
+**Değişkenler**
+
+Öğrencinin yazdığı blok programı.
+
+**Arıza türleri**
+
+| Kod | Arıza | Tetik | Mekanizma |
+| --- | --- | --- | --- |
+
+**Gerçekten farkı:** Hazır seçenekli bir alıştırmadır. Gerçek konuşmada söz akışı değişir; arkadaşınla canlı da dene.
+
+## Fransızca: doktor ve eczane
+
+**Kazanımlar**
+
+- A1.1 Thème 5 (Fransızca): Le sport: Instructions / indications (santé : Qu’est-ce que tu as ? J’ai mal …) [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=341)
+
+**Değişkenler**
+
+Öğrencinin yazdığı blok programı.
+
+**Arıza türleri**
+
+| Kod | Arıza | Tetik | Mekanizma |
+| --- | --- | --- | --- |
+
+**Gerçekten farkı:** Hazır seçenekli bir dil alıştırmasıdır, sağlık önerisi değildir. Gerçek şikâyette bir yetişkine ve sağlık kuruluşuna başvur.
+
+## Fransızca: telefon ve davet
+
+**Kazanımlar**
+
+- A1.1 Thème 4 (Fransızca): La jeunesse: Dire / demander l’heure. Faire une conversation au téléphone. Accepter et refuser une proposition. [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=341)
+
+**Değişkenler**
+
+Öğrencinin yazdığı blok programı.
+
+**Arıza türleri**
+
+| Kod | Arıza | Tetik | Mekanizma |
+| --- | --- | --- | --- |
+
+**Gerçekten farkı:** Hazır seçenekli bir alıştırmadır. Gerçek konuşmada söz akışı değişir; arkadaşınla canlı da dene.
+
+## Fransızca: cümle kurma
+
+**Kazanımlar**
+
+- A1.1 Thème 3 (Fransızca): Les métiers: Utiliser la négation. [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=341)
+
+**Değişkenler**
+
+Öğrencinin yazdığı blok programı.
+
+**Arıza türleri**
+
+| Kod | Arıza | Tetik | Mekanizma |
+| --- | --- | --- | --- |
+
+**Gerçekten farkı:** Hazır seçenekli bir alıştırmadır. Gerçek konuşmada söz akışı değişir; arkadaşınla canlı da dene.
+
+## Arapça: okul ve günlük düzen
+
+**Kazanımlar**
+
+- ARP.6.2.5.3 (Arapça (ortaokul, İHO)): Okul, okulun bölümleri ve okulda bulunan eşyalarla ilgili konuşmalarında taklit ederek sözlü içerik oluşturabilme [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=2027)
+- ARP.8.1.5.3 (Arapça (ortaokul, İHO)): Günlük etkinliklerle ilgili konuşmalarında taklit ederek sözlü içerik oluşturabilme [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=2027)
+
+**Değişkenler**
+
+Öğrencinin yazdığı blok programı.
+
+**Arıza türleri**
+
+| Kod | Arıza | Tetik | Mekanizma |
+| --- | --- | --- | --- |
+
+**Gerçekten farkı:** Hazır seçenekli bir alıştırmadır. Gerçek konuşmada söz akışı değişir; arkadaşınla canlı da dene.
+
+- [VARSAYIM: Konuşmalarda eril hitap biçimi kullanıldı; kadına hitapta ekler değişir.]
+
+## Arapça: yolculuk ve yol tarifi
+
+**Kazanımlar**
+
+- ARP.7.3.5.3 (Arapça (ortaokul, İHO)): Ulaşımla ilgili konuşmalarında taklit ederek sözlü içerik oluşturabilme [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=2027)
+
+**Değişkenler**
+
+Öğrencinin yazdığı blok programı.
+
+**Arıza türleri**
+
+| Kod | Arıza | Tetik | Mekanizma |
+| --- | --- | --- | --- |
+
+**Gerçekten farkı:** Hazır seçenekli bir alıştırmadır. Gerçek konuşmada söz akışı değişir; arkadaşınla canlı da dene.
+
+- [VARSAYIM: Konuşmalarda eril hitap biçimi kullanıldı; kadına hitapta ekler değişir.]
+
+## Arapça: doktor ve eczane
+
+**Kazanımlar**
+
+- ARP.8.2.5.3 (Arapça (ortaokul, İHO)): Sağlık ve sporla ilgili konuşmalarında taklit ederek sözlü içerik oluşturabilme [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=2027)
+
+**Değişkenler**
+
+Öğrencinin yazdığı blok programı.
+
+**Arıza türleri**
+
+| Kod | Arıza | Tetik | Mekanizma |
+| --- | --- | --- | --- |
+
+**Gerçekten farkı:** Hazır seçenekli bir dil alıştırmasıdır, sağlık önerisi değildir. Gerçek şikâyette bir yetişkine ve sağlık kuruluşuna başvur.
+
+- [VARSAYIM: Konuşmalarda eril hitap biçimi kullanıldı; kadına hitapta ekler değişir.]
+
+## Arapça: telefon ve davet
+
+**Kazanımlar**
+
+- ARP.8.3.5.3 (Arapça (ortaokul, İHO)): İletişimle ilgili konuşmalarında taklit ederek sözlü içerik oluşturabilme [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=2027)
+
+**Değişkenler**
+
+Öğrencinin yazdığı blok programı.
+
+**Arıza türleri**
+
+| Kod | Arıza | Tetik | Mekanizma |
+| --- | --- | --- | --- |
+
+**Gerçekten farkı:** Hazır seçenekli bir alıştırmadır. Gerçek konuşmada söz akışı değişir; arkadaşınla canlı da dene.
+
+- [VARSAYIM: Konuşmalarda eril hitap biçimi kullanıldı; kadına hitapta ekler değişir.]
+
+## Arapça: cümle kurma
+
+**Kazanımlar**
+
+- ARP.5.1.2.1 (Arapça (ortaokul, İHO)): Selamlaşma, tanışma ve vedalaşmayla ilgili dinlediği/izlediği içerikteki hedef dil yapılarını kullanabilme [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=2027)
+- ARP.5.2.2.1 (Arapça (ortaokul, İHO)): Sınıf eşyaları ve eğitim araçlarıyla ilgili dinlediği/izlediği içerikteki hedef dil yapılarını kullanabilme [Kaynak](https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=2027)
+
+**Değişkenler**
+
+Öğrencinin yazdığı blok programı.
+
+**Arıza türleri**
+
+| Kod | Arıza | Tetik | Mekanizma |
+| --- | --- | --- | --- |
+
+**Gerçekten farkı:** Hazır seçenekli bir alıştırmadır. Gerçek konuşmada söz akışı değişir; arkadaşınla canlı da dene.
+
+- [VARSAYIM: Konuşmalarda eril hitap biçimi kullanıldı; kadına hitapta ekler değişir.]
 
 ## Perspektif çizimi
 

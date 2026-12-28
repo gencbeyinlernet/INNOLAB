@@ -87,3 +87,6 @@ ul,ol{padding-left:1.3em}.kucuk,small{font-size:14px;color:var(--ink2)}.hata{col
 .kart header{gap:10px;align-items:flex-start}.kart header>:first-child{min-width:0}.kart .risk{flex:none}
 .sahne.acik button:not([aria-pressed=true]):not(.ana){color:#14181d;border-color:#14181d}
 @media(max-width:760px){.deney .sahne:has(.tuval){aspect-ratio:auto}.deney .tuval{flex:none;aspect-ratio:5/3}}
+
+.dizi{display:flex;flex-wrap:wrap;gap:8px;min-height:64px;align-items:center;padding:8px;border:2px dashed var(--cizgi,#8d989f);border-radius:8px;margin:8px 0 14px}.dizi button{font-size:20px;min-height:48px;padding:6px 14px}.dizi.havuz{border-style:solid;border-color:transparent;padding:0}.gorevler-r{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0;margin:12px 0 0;font-size:16px}.gorevler-r i{display:inline-block;width:16px;height:16px;border-radius:3px;margin-right:7px;vertical-align:-2px;border:1px solid #14181d}
+.kumanda>.dizi{flex:none}.diyalog .secenekler button{text-align:start}.konusma b{display:block;text-align:start}

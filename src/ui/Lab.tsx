@@ -13,9 +13,10 @@ import { Montaj } from './Montaj';
 import { Robot } from './Robot';
 import { Deney } from './Deney';
 import { Diyalog } from './Diyalog';
+import { Cumle } from './Cumle';
 
 const FAZ: [Faz, string][] = [['isg', 'İSG ve KKD'], ['hipotez', 'Hipotez'], ['simulasyon', 'Simülasyon'], ['rapor', 'Rapor']];
-const Gorunum = { canli: Canli, devre: Devre, hucre: Hucre, montaj: Montaj, robot: Robot, deney: Deney, diyalog: Diyalog } as const;
+const Gorunum = { canli: Canli, devre: Devre, hucre: Hucre, montaj: Montaj, robot: Robot, deney: Deney, diyalog: Diyalog, cumle: Cumle } as const;
 
 export function Lab({ m, gorev, baglam }: { m: LabModule; gorev: Gorev | null; baglam: (d: StudentAttemptLog, anlik: string) => void }) {
   const ben = useBen();

@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { moduller } from '../src/data/moduller';
 import { dersler, okullar } from '../src/data/dersler';
-import { deneyler, diyaloglar, kayitlar } from '../src/deney';
+import { cumleler, deneyler, diyaloglar, kayitlar } from '../src/deney';
+import { cumleKontrol, cumleMetni, siralar, trenCiz } from '../src/deney/cumle';
 import { baslangic, uretec, type D, type Deney } from '../src/deney/tip';
 import { Kalem } from '../src/deney/kalem';
 
@@ -19,7 +20,7 @@ test('her derste en az bir çalışan atölye var; kimlikler tek', () => {
   for (const x of ['fizik', 'kimya', 'biyoloji', 'matematik', 'fen']) assert.ok(say[x] >= 8, `${x}: ${say[x]}`);
   for (const o of okullar) for (const x of [...o.dersler, ...o.once]) assert.ok(dersler.some((d) => d.id === x), `${o.ad}: ${x}`);
   for (const o of okullar) for (const x of o.once) assert.ok(o.dersler.includes(x), `${o.ad}: ${x} listede yok`);
-  assert.equal(kayitlar.length, deneyler.size + diyaloglar.size);
+  assert.equal(kayitlar.length, deneyler.size + diyaloglar.size + cumleler.size);
 });
 test('sorular: üç farklı şık, doğru cevap geçerli', () => { for (const { modul: m } of kayitlar) for (const q of [m.hipotez, ...m.kavram_sorulari]) { assert.equal(new Set(q.secenekler).size, 3, `${m.id}: ${q.soru}`); assert.ok(q.dogru >= 0 && q.dogru < 3); } });
 for (const [id, d] of deneyler) test(`${id}: ölçüm ve çizim bütün aralıkta sonlu, görevler çözülür`, () => {
@@ -46,3 +47,12 @@ for (const [id, d] of deneyler) test(`${id}: ölçüm ve çizim bütün aralıkt
   assert.deepEqual([...new Set(kotu)].slice(0, 4), [], `${id} çizim (görev)`);
 });
 test('diyaloglar: iki durum, her adımda tek doğru, geri bildirim dolu', () => { for (const [id, d] of diyaloglar) { kotu.length = 0; assert.equal(d.tur.length, 2, id); for (const t of d.tur) { assert.ok(t.adim.length >= 4, id); for (const a of t.adim) { assert.equal(a.sec.filter((x) => x[2]).length, 1, `${id}: ${a.de}`); assert.equal(new Set(a.sec.map((x) => x[0])).size, 3, id); assert.ok(a.sec.every((x) => x[1])); } } d.simge({ k: new Kalem(bag()), i: 1, n: 4, t: 1.3, tamam: true }); assert.deepEqual(kotu, [], id); } });
+
+test('cümle kurma: yalnız tanımlı sıralar kabul edilir, fazla ve eksik sözcük yakalanır', () => { assert.equal(cumleler.size, 4); for (const [id, c] of cumleler) { assert.equal(c.tur.length, 2, id); assert.ok(c.tur.flatMap((t) => t.s).length >= 7, id); for (const t of c.tur) for (const q of t.s) {
+  const ana = q.soz.map((x) => x[0]), l = siralar(q); assert.equal(new Set([...ana, q.fazla]).size, ana.length + 1, `${id}: ${q.tr}`); assert.ok(q.soz.every((x) => 'ofnyzsd'.includes(x[1])) && q.kural && q.neden, q.tr);
+  for (const s of l) { assert.deepEqual([...s].sort(), [...ana].sort(), `${id}: ${q.tr}`); assert.equal(cumleKontrol(q, s).dogru, true); }
+  const ters = [...ana].reverse(); if (!l.some((s) => s.join() === ters.join())) assert.match(cumleKontrol(q, ters).neden, /sıra|İlk sözcük/);
+  assert.match(cumleKontrol(q, ana.slice(0, -1)).neden, /Eksik/); assert.ok(cumleKontrol(q, [...ana.slice(0, -1), q.fazla]).neden.includes(q.fazla)); assert.equal(cumleKontrol(q, [...ana, q.fazla]).dogru, false);
+  kotu.length = 0; for (const s of [[], ana, [...ana, q.fazla]]) trenCiz(new Kalem(bag()), q, s, s === ana, 2, id === 'dil-ar-cumle'); assert.deepEqual(kotu, [], id);
+} } const f = cumleler.get('dil-fr-cumle')!; assert.equal(cumleMetni(f.tur[0].s[1], f.tur[0].s[1].soz.map((x) => x[0]), 'fr-FR'), 'Je n’aime pas le café.'); });
+test('her yabancı dilde altı atölye var ve kazanımları resmî', () => { for (const x of ['ingilizce', 'almanca', 'arapca', 'fransizca']) { const l = kayitlar.filter((k) => k.modul.dersler?.includes(x)); assert.ok(l.length >= 6, x); for (const k of l) for (const z of k.modul.kazanimlar) assert.equal(z.durum, 'resmi_dogrulandi', k.modul.id); } });

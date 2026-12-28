@@ -364,7 +364,8 @@
             "montaj",
             "robot",
             "deney",
-            "diyalog"
+            "diyalog",
+            "cumle"
           ],
           "type": "string"
         },

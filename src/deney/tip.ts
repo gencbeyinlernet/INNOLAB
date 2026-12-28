@@ -41,6 +41,10 @@ export type Secim = [string, string, boolean?];
 export interface Adim { kim: string; de: string; cev?: string; sec: Secim[] }
 export interface Diyalog { id: string; dil: string; ortam: string; simge: (z: { k: Kalem; i: number; n: number; t: number; tamam: boolean }) => void; tur: { ad: string; adim: Adim[] }[] }
 
+/** soz: [sözcük, görev]; görev: o özne, f fiil, n nesne, y yer, z zaman, s sıfat veya soru, d öbür */
+export interface CumleS { tr: string; soz: [string, string][]; fazla: string; neden: string; kural: string; alt: string[][] }
+export interface Cumle { id: string; dil: string; dizilis: string; tur: { ad: string; s: CumleS[] }[] }
+
 type SoruK = [soru: string, dogru: string, y1: string, y2: string, aciklama: string];
 interface Ortak {
   id: string; ad: string; ozet: string; dersler: string[]; alan: Alan; sinif: number[]; konu: string; kaz: (string | [string, string])[];
@@ -56,7 +60,7 @@ function modulYap(o: Ortak, ek: Pick<LabModule, 'gorunum' | 'degiskenler' | 'fai
   const kazanimlar: Kazanim[] = o.kaz.map((x) => (typeof x === 'string' ? kazanimBul(x) : { program: x[0], kod: null, metin: x[1], durum: 'dogrulanmali' }));
   return { id: o.id, surum: '1.0.0', ad: o.ad, ozet: o.ozet, kademe: kademeler(o), siniflar: o.sinif, ders: dersAdi(o.dersler[0]), dersler: o.dersler, unite: o.konu, konu: o.konu, alan: o.alan, risk_seviyesi: o.risk ?? 'dusuk', sure_dk: o.sure ?? 15, araclar: o.arac ?? [], kaynak_dosya_kalemleri: [], kazanimlar, kkd: kkdSeti(o.kkd), hipotez: soruYap(o.id, 'h', o.hip), kavram_sorulari: o.soru.map((q, i) => soruYap(o.id, 'q' + (i + 1), q)), senaryolar: [], gercek_fark: o.fark, varsayimlar: (o.varsay ?? []).map((v) => `[VARSAYIM: ${v}]`), ...ek };
 }
-export type Kayit = { modul: LabModule; deney?: Deney; diyalog?: Diyalog };
+export type Kayit = { modul: LabModule; deney?: Deney; diyalog?: Diyalog; cumle?: Cumle };
 export const dn = (o: Ortak & Omit<Deney, 'id'>): Kayit => ({
   deney: o,
   modul: modulYap(o, { gorunum: 'deney', degiskenler: o.p, failure_modes: (o.uyari ?? []).map((u): FailureMode => ({ kod: u.kod, ad: u.ad, tetik: u.tetik, mekanizma: u.mek })), gorevler: o.gorev.map((x) => x.m), hedef: `${o.gorev.length} görev, sonuncusu doğrulama`, simulasyon_tipi: 'deterministik_model', olcme_modu: 'parametrik_hedef' }),
@@ -64,6 +68,10 @@ export const dn = (o: Ortak & Omit<Deney, 'id'>): Kayit => ({
 export const dy = (o: Ortak & Omit<Diyalog, 'id'>): Kayit => ({
   diyalog: o,
   modul: modulYap(o, { gorunum: 'diyalog', degiskenler: [], failure_modes: [], gorevler: o.tur.map((x, i) => `${i ? 'Doğrulama: ' : ''}${x.ad}`), hedef: 'İki durumu en çok birer hatayla tamamla', simulasyon_tipi: 'durum_makinesi_prosedur', olcme_modu: 'isg_uyum' }),
+});
+export const cm = (o: Ortak & Omit<Cumle, 'id'>): Kayit => ({
+  cumle: o,
+  modul: modulYap(o, { gorunum: 'cumle', degiskenler: [], failure_modes: [], gorevler: o.tur.map((x, i) => `${i ? 'Doğrulama: ' : ''}${x.ad}`), hedef: 'İki bölümü en çok birer hatayla tamamla', simulasyon_tipi: 'durum_makinesi_prosedur', olcme_modu: 'parametrik_hedef' }),
 });
 /** Bir parametreyi baştan sona tarayıp eğri noktalarını üretir */
 export const tara = (d: () => Pick<Deney, 'p' | 'hesap'>, pid: string, kanal: string, n = 80) => (g: D, s: any): [number, number][] => { const p = d().p.find((x) => x.id === pid)!; return Array.from({ length: n + 1 }, (_, i) => { const x = p.min + ((p.max - p.min) * i) / n; return [x, d().hesap({ ...g, [pid]: x }, s)[kanal]]; }); };
